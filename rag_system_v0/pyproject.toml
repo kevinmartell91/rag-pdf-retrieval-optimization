@@ -1,0 +1,14 @@
+[project]
+name = "rag-system-v0"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "asyncio>=4.0.0",
+    "braintrust>=0.2.9",
+    "dotenv>=0.9.9",
+    "openai>=1.109.1",
+    "pydantic>=2.11.9",
+    "unstructured-client>=0.42.3",
+]

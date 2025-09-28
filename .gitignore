@@ -1,0 +1,35 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv/
+
+# Generated pipeline artifacts (rebuild with the pipeline)
+rag_system_v0/data/pdf_files/output/
+rag_system_v0/data/pdf_to_text/
+rag_system_v0/data/chunks/
+rag_system_v0/data/embeddings/
+rag_system_v0/data/vectordb/
+rag_system_v0/data/retriever_metadata.json
+
+# Personal documents: never commit
+*passport*
+*Passport*
+*visa*
+*Visa*
+
+# Docker bind-mount leftovers
+/prometheus.yml/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
