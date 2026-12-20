@@ -22,6 +22,7 @@ What exists today:
 The roadmap below is being built in [`rag_system_v1/`](rag_system_v1/) on a 47-article markdown help center (43 public, 4 staff-only).
 
 - [x] Step 1: ingestion: validated markdown, heading-aware sections, access labels on every section
+- [x] Step 2: strategy: search index with the access filter inside the search ([why](rag_system_v1/docs/02-retrieval-strategy.md))
 
 ## Roadmap
 
