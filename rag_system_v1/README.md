@@ -32,3 +32,12 @@ uv sync
 uv run rag-ingest      # -> data/processed/documents.jsonl
 uv run pytest
 ```
+
+## Step 2: retrieval strategy
+
+Decision: **a search index with the access filter inside the search**. Permissions, latency and audit trail all apply; scale does not, at about 9.5k tokens. See [docs/02-retrieval-strategy.md](docs/02-retrieval-strategy.md).
+
+```bash
+uv run rag-tokens            # corpus size: words x 1.33, per role
+uv run rag-tokens --per-doc  # plus every document
+```
