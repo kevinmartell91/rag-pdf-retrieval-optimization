@@ -41,3 +41,15 @@ Decision: **a search index with the access filter inside the search**. Permissio
 uv run rag-tokens            # corpus size: words x 1.33, per role
 uv run rag-tokens --per-doc  # plus every document
 ```
+
+## Step 3: retrieval benchmark
+
+`data/pennant-benchmark.csv`: 49 questions written the way users write: loose words, half sentences, pasted error codes. Each question has one row per gold passage, copied word for word from the document it names.
+
+- **Columns:** `id, half, type, question, need, doc, passage`. `need` groups the passages: a two-passage question needs one passage from group 1 and one from group 2, and rows in the same group are alternatives.
+- **Types:** one passage (31), two passages (8), not found (6), and staff only (4). Staff-only questions are asked by a support agent. With the `staff` role they must find their gold passages; with the `public` role, no staff page may appear in the results.
+- **Halves:** questions alternate `tune` / `held-out` (25 / 24). Tune the pipeline on `tune` only, and report `held-out` once at the end.
+
+```bash
+uv run rag-check-benchmark   # passages word for word, doc names, halves, counts
+```
