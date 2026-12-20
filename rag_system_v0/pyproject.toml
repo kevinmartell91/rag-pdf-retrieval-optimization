@@ -1,14 +1,27 @@
 [project]
-name = "rag-system-v0"
+name = "rag-pdf-retrieval-optimization"
 version = "0.1.0"
-description = "Add your description here"
+description = "RAG pipeline for PDF documents: benchmarks parsing, chunking and embedding choices to optimize retrieval quality."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "asyncio>=4.0.0",
+    "aiofiles>=24.1.0",
     "braintrust>=0.2.9",
     "dotenv>=0.9.9",
+    "lancedb>=0.42.1",
+    "nltk>=3.10.4",
+    "numpy>=2.5.5",
     "openai>=1.109.1",
+    "pandas>=3.1.2",
     "pydantic>=2.11.9",
+    "scikit-learn>=1.10.0",
+    "tiktoken>=0.14.0",
     "unstructured-client>=0.42.3",
+]
+
+[project.optional-dependencies]
+local-models = [
+    "sentence-transformers>=6.3.0",
+    "transformers>=5.27.1",
+    "unstructured[pdf]>=0.27.39",
 ]

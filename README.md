@@ -1,0 +1,71 @@
+# RAG Pipeline for PDF documents: Retrieval Optimization
+
+A retrieval-augmented generation (RAG) pipeline for PDF documents. It tries different ways to parse, chunk and embed a document, then measures which setup retrieves the right passages best.
+
+The test document is a public company annual report (Peako Ltd, FY2022, 100+ pages of text and tables).
+
+## Status
+
+Started September 2025, paused January 2026, resumed December 2026.
+
+What exists today:
+
+- **Parsing:** PDF → structured elements with the Unstructured API (`src/pdf_processors/unstructured/`)
+- **Chunking:** fixed size (with overlap), sentence-based and semantic chunkers (`src/chunkers/chunker_system.py`)
+- **Embeddings:** OpenAI `text-embedding-3-small`, `text-embedding-3-large`, `text-embedding-ada-002`
+- **Vector store:** one LanceDB table per configuration, with a retriever manager that reuses existing ones (`src/vector_db_processors/`, `src/retrievers/`)
+- **Combination search:** builds a retriever for every configuration in `src/combo_parameters.py` (`src/detect_best_combo_parameter.py`)
+- **LLM gateway:** a LiteLLM proxy with Postgres and Prometheus (`LiteLLM_proxy_server/`)
+
+## Roadmap
+
+1. Collect documents, keeping headings and marking restricted pages
+2. Decide between long context, agentic search and a search index, and record why
+3. Retrieval benchmark: questions with gold passages, four question types, a tune half and a held-out half
+4. Dense-search baseline index
+5. Metrics: Recall@5, Precision@5, MRR, nDCG@5 (logged to Braintrust)
+6. Pre-retrieval: structure-aware chunking and a context line, one change at a time
+7. Retrieval: BM25 and hybrid search with reciprocal rank fusion
+8. Post-retrieval: a reranker on the top 20
+9. Grounded prompt: answers cite their passages or say "not found"
+10. Manual review of answers for faithfulness, groundedness and correctness
+11. Report card with held-out results
+12. Diagnosis by stage and by question type
+
+## Setup
+
+Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
+
+```bash
+cp .env.example .env          # fill in your API keys
+cd rag_system_v0
+uv sync                       # add --extra local-models for local tokenizer/semantic models
+uv run python main.py         # build a retriever for each configuration
+```
+
+Optional LiteLLM proxy (also set `POSTGRES_PASSWORD` in `.env`):
+
+```bash
+cd LiteLLM_proxy_server
+docker compose --env-file ../.env up -d
+```
+
+Generated artifacts (parsed JSON, chunks, LanceDB tables) are written under `rag_system_v0/data/` and are not committed.
+
+## Project layout
+
+```
+.
+├── LiteLLM_proxy_server/      # LiteLLM + Postgres + Prometheus
+└── rag_system_v0/
+    ├── main.py                # entry point
+    ├── data/pdf_files/        # source PDF
+    └── src/
+        ├── pdf_processors/    # Unstructured parsing
+        ├── chunkers/          # fixed / sentence / semantic chunking
+        ├── embedding_processors/
+        ├── vector_db_processors/  # LanceDB retriever
+        ├── retrievers/        # retriever storage, CLI
+        ├── combo_parameters.py
+        └── detect_best_combo_parameter.py
+```
