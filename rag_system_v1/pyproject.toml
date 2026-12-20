@@ -5,6 +5,9 @@ description = "RAG pipeline v1: ingestion, retrieval benchmark and retrieval opt
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "numpy>=2.5.5",
+    "openai>=3.74.1",
+    "python-dotenv>=1.2.4",
     "pyyaml>=6.0",
 ]
 
@@ -12,6 +15,7 @@ dependencies = [
 rag-ingest = "rag_v1.ingest:main"
 rag-tokens = "rag_v1.token_estimate:main"
 rag-check-benchmark = "rag_v1.benchmark_check:main"
+rag-baseline = "rag_v1.baseline:main"
 
 [dependency-groups]
 dev = [
