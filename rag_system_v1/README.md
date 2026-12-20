@@ -53,3 +53,16 @@ uv run rag-tokens --per-doc  # plus every document
 ```bash
 uv run rag-check-benchmark   # passages word for word, doc names, halves, counts
 ```
+
+## Step 4: dense baseline
+
+The documents are cut into fixed windows of about 80 words (90 chunks; headings and sentences are ignored on purpose). Chunks and questions are embedded with `text-embedding-3-small` via OpenRouter, and the 20 most similar chunks are kept per question. The access filter runs before ranking: staff-only questions are asked as `staff`, all others as `public`. A chunk is right when it comes from the gold document and holds at least half of a gold passage.
+
+```bash
+uv run rag-baseline --model openai/text-embedding-3-small \
+  --api-key-env OPENROUTER_API_KEY --base-url https://openrouter.ai/api/v1
+```
+
+Only the tune half is run by default (`--half tune`). The held-out half is run once, at the end, so its results never steer a tuning choice.
+
+Results: [`results/baseline-dense-openai_text-embedding-3-small-tune.json`](results/). Embeddings are cached in `data/cache/` (not committed).
