@@ -1,0 +1,69 @@
+id,half,type,question,need,doc,passage
+q01,tune,one passage,I deleted a note by accident last week. Can I still get it back?,1,trash-and-restore,Notes stay in the Trash for 30 days on every plan.
+q01,tune,one passage,I deleted a note by accident last week. Can I still get it back?,1,trash-and-restore,"Open Trash at the bottom of the sidebar, find the note, and choose Restore."
+q02,held-out,one passage,What does error SYNC-409 mean?,1,sync-troubleshooting,SYNC-409: the note was changed somewhere else at the same time; a conflicted copy was created.
+q03,tune,one passage,I worked on a note on the plane and now there are two copies of it. Why?,1,offline-mode,"If you and someone else change the same note while one of you is offline, Pennant keeps both versions. Your version is saved as a second note called ""Note title (conflicted copy)"" next to the original."
+q04,held-out,one passage,How long do I have to get my money back after paying for a whole year?,1,refunds-and-cancellation,"If you cancel within 14 days of a yearly charge, you get a full refund of that charge."
+q05,tune,one passage,My new phone doesn't have the code app anymore and I can't log in.,1,two-factor-authentication,"If you no longer have the phone with your authenticator app, sign in with your password and enter one of your backup codes instead of the six-digit code."
+q06,held-out,one passage,What is the Pennant-Signature header for?,1,webhooks,"Every webhook request has a Pennant-Signature header. It is an HMAC-SHA256 of the request body, made with the signing secret shown when you created the webhook."
+q07,tune,one passage,How big can an attachment be on the free plan?,1,attachments-and-file-limits,On the Free plan each file can be up to 20 MB.
+q07,tune,one passage,How big can an attachment be on the free plan?,1,plans-and-pricing,"Up to 3 members in a workspace, 5 GB of storage in total, files up to 20 MB each, and 7 days of version history."
+q08,held-out,one passage,Can a client of ours look at our project notes without being able to change them?,1,guests,"Open the note or folder, choose Share, and enter the person's email address. Choose Can edit, Can comment or Can view."
+q08,held-out,one passage,Can a client of ours look at our project notes without being able to change them?,1,sharing-and-permissions,People with Can view can read and copy the text but cannot change it or leave comments.
+q09,tune,one passage,Which version of macOS do I need for the desktop app?,1,desktop-and-mobile-apps,"The desktop app needs macOS 13 or later, or Windows 10 (64-bit) or later."
+q10,held-out,one passage,How do I move my notes from Evernote to Pennant?,1,import-from-other-apps,"In Evernote, export a notebook as an .enex file. In Pennant choose Import → Evernote and pick the file."
+q11,tune,one passage,The link in the export email doesn't work anymore.,1,export-your-data,"The download link in the email works for 7 days. After that, start a new export."
+q12,held-out,one passage,Can I put a password on a note I published?,1,public-links,On the Team plan you can protect a published note with a password and set a date when the link stops working.
+q13,tune,two passages,"We're on Plus. How many API calls can we make per minute, and what should our code do when it goes over?",1,api-overview,The API allows 60 requests per minute per workspace on the Plus plan and 300 requests per minute on the Team plan.
+q13,tune,two passages,"We're on Plus. How many API calls can we make per minute, and what should our code do when it goes over?",2,api-errors,"Wait the number of seconds given in the Retry-After header, then send the request again."
+q14,held-out,two passages,"If I delete my account, when is my data completely gone, backups included?",1,delete-account,After 30 days the account and its content are deleted for good and cannot be restored.
+q14,held-out,two passages,"If I delete my account, when is my data completely gone, backups included?",2,data-privacy,"Copies stay in our encrypted backups for up to 35 more days, after which they are overwritten."
+q15,tune,two passages,We're downgrading from Team to Plus. Can we still restore a version of a note from six months ago?,1,change-plan,"Version history older than the new plan allows is hidden, not removed"
+q15,tune,two passages,We're downgrading from Team to Plus. Can we still restore a version of a note from six months ago?,2,version-history,The Plus plan keeps 90 days.
+q15,tune,two passages,We're downgrading from Team to Plus. Can we still restore a version of a note from six months ago?,2,plans-and-pricing,"100 GB of storage, files up to 250 MB, 90 days of version history, up to 5 guests, and access to the API."
+q16,held-out,two passages,"Our Okta admin removed someone. How soon do they lose access to Pennant, and which plan do we need for that?",1,single-sign-on,people removed there lose access to the workspace within an hour
+q16,held-out,two passages,"Our Okta admin removed someone. How soon do they lose access to Pennant, and which plan do we need for that?",2,single-sign-on,SSO is available on the Team plan.
+q16,held-out,two passages,"Our Okta admin removed someone. How soon do they lose access to Pennant, and which plan do we need for that?",2,plans-and-pricing,"up to 50 guests, single sign-on (SSO), password-protected public links"
+q17,tune,two passages,What happens to our workspace if we move to the Free plan?,1,change-plan,"To move a workspace to the Free plan, first remove members until there are no more than 3."
+q17,tune,two passages,What happens to our workspace if we move to the Free plan?,2,change-plan,Guests lose access when the workspace moves to the Free plan
+q17,tune,two passages,What happens to our workspace if we move to the Free plan?,2,guests,The Free plan does not include guests.
+q18,held-out,one passage,What does Cmd+Shift+H do?,1,keyboard-shortcuts,Cmd+Shift+H opens the version history of the current note.
+q18,held-out,one passage,What does Cmd+Shift+H do?,1,version-history,"Open the note, choose ••• → Version history (or press Cmd+Shift+H)"
+q19,tune,one passage,I want everyone on my team to have to type a code from their phone when they log in.,1,two-factor-authentication,"On the Plus and Team plans, Admins can require every member to use 2FA from Settings → Security."
+q20,held-out,one passage,We're a German company on the Team plan. Can our notes be stored in Europe?,1,data-privacy,On the Team plan you choose the European Union (Frankfurt) or the United States when you create the workspace.
+q21,tune,one passage,I forgot to cancel and my yearly plan renewed a month ago. Can I get a refund?,1,refunds-and-cancellation,"After 14 days, yearly payments are not refunded, but you keep the paid plan until the end of the year you paid for."
+q22,held-out,one passage,I just wrote a note but search can't find it.,1,search-in-pennant,New notes can take up to a minute to appear in search.
+q23,tune,one passage,app keeps saying SYNC-413,1,sync-troubleshooting,SYNC-413: an attachment is larger than your plan's file limit and was not uploaded.
+q24,held-out,one passage,got logged out on all my devices at once??,1,sign-in-and-passwords,Pennant signs you out of all devices when you change your password or when an Admin resets your session.
+q25,tune,one passage,how do i get a pdf of a note,1,export-your-data,"Open the note and choose ••• → Export. Pick Markdown, PDF or HTML."
+q26,held-out,one passage,is my stuff encrypted,1,security-overview,Your notes and files are encrypted at rest with AES-256 and in transit with TLS 1.2 or later.
+q27,tune,one passage,my coworker says the invite link I sent her has expired,1,getting-started,Each person gets an email with a link that is valid for 7 days.
+q28,held-out,one passage,the reset password link says it's invalid,1,sign-in-and-passwords,We send a reset link that works once and expires after 30 minutes.
+q29,tune,one passage,I moved an event in Google Calendar but the task in Pennant still has the old date,1,integrations,"The sync goes one way: changes in Pennant show in the calendar, but moving an event in the calendar does not change the task."
+q30,held-out,one passage,how many notes can I open on my laptop without wifi,1,offline-mode,The desktop app keeps the 500 notes you opened most recently on your computer.
+q30,held-out,one passage,how many notes can I open on my laptop without wifi,1,release-notes-2026-09,"The desktop app now keeps your 500 most recently opened notes available offline, up from 300."
+q31,tune,one passage,where are my old receipts,1,billing-and-invoices,You can download past invoices as PDF files from Settings → Billing → Invoices.
+q32,held-out,one passage,"we have a VAT number, why are we still paying VAT",1,billing-and-invoices,"If your company has a valid VAT ID, enter it under billing details and VAT is removed from future invoices (reverse charge)."
+q33,tune,one passage,api returns 429,1,api-errors,"You went over the rate limit for your plan. Wait the number of seconds given in the Retry-After header, then send the request again."
+q34,held-out,one passage,Our server was down for an hour. Did we lose the webhook events from that time?,1,webhooks,"If it does not, Pennant tries again up to 5 times over 24 hours, waiting longer each time."
+q35,tune,one passage,I want my meeting template to put today's date in by itself,1,templates,{{date}} is filled in with today's date automatically.
+q36,held-out,one passage,can my admin read my private notes?,1,sharing-and-permissions,"Notes in your Private section are visible only to you, even to Admins, until you share or move them."
+q37,tune,two passages,"What would Team cost for 8 of us paying yearly, and can we pay by bank transfer?",1,plans-and-pricing,"$12 per member per month when billed yearly, or $15 when billed monthly."
+q37,tune,two passages,"What would Team cost for 8 of us paying yearly, and can we pay by bank transfer?",2,billing-and-invoices,Team workspaces with 10 or more members that pay yearly can also pay by bank transfer against an invoice.
+q38,held-out,two passages,We're on Team. How many requests per minute can our Zapier zaps make?,1,integrations,"Zapier uses the Pennant API, so it needs the Plus or Team plan."
+q38,held-out,two passages,We're on Team. How many requests per minute can our Zapier zaps make?,2,api-overview,The API allows 60 requests per minute per workspace on the Plus plan and 300 requests per minute on the Team plan.
+q38,held-out,two passages,We're on Team. How many requests per minute can our Zapier zaps make?,2,release-notes-2026-11,The API rate limit on the Team plan goes up from 120 to 300 requests per minute.
+q39,tune,two passages,My phone was stolen. How do I sign it out and keep my account safe?,1,sign-in-and-passwords,Pennant signs you out of all devices when you change your password or when an Admin resets your session.
+q39,tune,two passages,My phone was stolen. How do I sign it out and keep my account safe?,2,two-factor-authentication,"Scan the QR code with an authenticator app such as Google Authenticator, 1Password or Authy, and type the six-digit code it shows."
+q40,held-out,not found,Is there a discount for students?,,,
+q41,tune,not found,Can I change the font in the editor?,,,
+q42,held-out,not found,Can I write by hand with an Apple Pencil?,,,
+q43,tune,not found,How many notes can one workspace hold?,,,
+q44,held-out,not found,Do you have a free plan for nonprofits?,,,
+q45,tune,not found,What's the phone number for customer support?,,,
+q46,held-out,staff only,"customer lost their phone and their backup codes, can i just turn off 2fa for them here in chat if they answer the security questions?",1,staff-2fa-lockout-runbook,"Never turn off 2FA in a chat or phone call, even if the person answers correctly; open a lockout ticket instead."
+q47,tune,staff only,Team customer says we were down a lot last month. what credit do they get?,1,staff-outage-credits,"If uptime in a month was below 99.9%, Team workspaces get a credit of 10% of that month's charge. Below 99.0%, the credit is 25%."
+q48,held-out,staff only,"sync is broken for a bunch of customers, which sev do i file?",1,staff-escalation-guide,"Sev 2: a main feature is broken for many customers, such as sync or search."
+q49,tune,staff only,"Customer's yearly plan renewed 3 weeks ago, they forgot to cancel and haven't opened Pennant since. Can we refund?",1,refunds-and-cancellation,"After 14 days, yearly payments are not refunded, but you keep the paid plan until the end of the year you paid for."
+q49,tune,staff only,"Customer's yearly plan renewed 3 weeks ago, they forgot to cancel and haven't opened Pennant since. Can we refund?",2,staff-refund-exceptions,"An agent may refund a yearly charge after the 14-day window, up to $200, in three cases"
+q49,tune,staff only,"Customer's yearly plan renewed 3 weeks ago, they forgot to cancel and haven't opened Pennant since. Can we refund?",2,staff-refund-exceptions,the customer forgot to cancel and has not opened the workspace since the renewal
