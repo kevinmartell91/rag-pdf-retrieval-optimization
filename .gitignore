@@ -19,6 +19,7 @@ rag_system_v0/data/chunks/
 rag_system_v0/data/embeddings/
 rag_system_v0/data/vectordb/
 rag_system_v0/data/retriever_metadata.json
+rag_system_v1/data/processed/
 
 # Personal documents: never commit
 *passport*

@@ -17,6 +17,12 @@ What exists today:
 - **Combination search:** builds a retriever for every configuration in `src/combo_parameters.py` (`src/detect_best_combo_parameter.py`)
 - **LLM gateway:** a LiteLLM proxy with Postgres and Prometheus (`LiteLLM_proxy_server/`)
 
+## rag_system_v1 (in progress)
+
+The roadmap below is being built in [`rag_system_v1/`](rag_system_v1/) on a 47-article markdown help center (43 public, 4 staff-only).
+
+- [x] Step 1: ingestion: validated markdown, heading-aware sections, access labels on every section
+
 ## Roadmap
 
 1. Collect documents, keeping headings and marking restricted pages
@@ -57,6 +63,7 @@ Generated artifacts (parsed JSON, chunks, LanceDB tables) are written under `rag
 ```
 .
 ├── LiteLLM_proxy_server/      # LiteLLM + Postgres + Prometheus
+├── rag_system_v1/             # current pipeline: ingestion → benchmark → optimization
 └── rag_system_v0/
     ├── main.py                # entry point
     ├── data/pdf_files/        # source PDF
