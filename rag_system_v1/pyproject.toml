@@ -10,6 +10,7 @@ dependencies = [
 
 [project.scripts]
 rag-ingest = "rag_v1.ingest:main"
+rag-tokens = "rag_v1.token_estimate:main"
 
 [dependency-groups]
 dev = [
