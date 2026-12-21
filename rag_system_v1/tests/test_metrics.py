@@ -31,3 +31,11 @@ def test_ndcg():
     both = 1 + 1 / math.log2(3)
     assert ndcg_at_k(res([0], [], [], [], []), right_in_corpus=2) == pytest.approx(1 / both)
     assert ndcg_at_k(res([], [], [], [], []), right_in_corpus=0) == 0.0
+
+
+def test_compare_lists_only_questions_that_moved():
+    from rag_v1.metrics import Scores, compare
+    a = [Scores("q1", "one passage", "a?", 1, 0.2, 1, 1, 1), Scores("q2", "one passage", "b?", 1, 0.2, 0.5, 0.63, 1)]
+    b = [Scores("q1", "one passage", "a?", 1, 0.2, 1, 1, 1), Scores("q2", "one passage", "b?", 1, 0.2, 1, 1, 1)]
+    out = compare(a, b, ("before", "after"))
+    assert "1 question(s) moved" in out and "q2   better" in out and "q1 " not in out.split("moved")[1]

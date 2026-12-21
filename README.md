@@ -23,6 +23,10 @@ The roadmap below is being built in [`rag_system_v1/`](rag_system_v1/) on a 47-a
 
 - [x] Step 1: ingestion: validated markdown, heading-aware sections, access labels on every section
 - [x] Step 2: strategy: search index with the access filter inside the search ([why](rag_system_v1/docs/02-retrieval-strategy.md))
+- [x] Step 3: benchmark: 49 questions, four types, tune / held-out halves, checked word for word
+- [x] Step 4: dense baseline: 80-word chunks, `text-embedding-3-small`, top 20 per question
+- [x] Step 5: metrics: Recall@5, Precision@5, MRR, nDCG@5
+- [x] Step 6: section chunks and a context line, scored one change at a time (tune nDCG@5 0.851 → 0.912)
 
 ## Roadmap
 

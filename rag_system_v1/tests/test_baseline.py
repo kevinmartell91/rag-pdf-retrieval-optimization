@@ -2,7 +2,7 @@ import numpy as np
 
 from rag_v1.baseline import evaluate
 from rag_v1.benchmark import DEFAULT_CSV, Gold, Question, coverage, holds, load_benchmark
-from rag_v1.chunking import Chunk, fixed_word_chunks
+from rag_v1.chunking import Chunk, fixed_word_chunks, make_chunks
 from rag_v1.ingest import DEFAULT_RAW_DIR, Document, load_corpus
 from rag_v1.search import DenseIndex
 
@@ -60,3 +60,22 @@ def test_evaluate_end_to_end_without_api():
     for r in rows:
         if r["role"] == "public":
             assert all(x["access"] == "public" for x in r["results"])
+
+
+def test_section_chunks_follow_headings():
+    docs = load_corpus(DEFAULT_RAW_DIR)
+    chunks = make_chunks(docs, "sections")
+    sections = [s for d in docs for s in d.sections]
+    assert [c.text for c in chunks] == [s.text for s in sections]
+    assert all(c.embed_text == c.text for c in chunks)
+    assert make_chunks(docs, "fixed 80 words") == make_chunks(docs, "fixed-80")  # old run files
+
+
+def test_context_line_only_changes_what_is_embedded():
+    docs = load_corpus(DEFAULT_RAW_DIR)
+    plain, ctx = make_chunks(docs, "sections"), make_chunks(docs, "sections+context")
+    assert [c.text for c in plain] == [c.text for c in ctx]
+    first = ctx[0]
+    assert first.embed_text == f"Document: {docs[0].title}. Section: Introduction.\n{first.text}"
+    named = next(c for c in ctx if "Change your email address" in c.context)
+    assert named.context == "Document: Account settings. Section: Change your email address."
