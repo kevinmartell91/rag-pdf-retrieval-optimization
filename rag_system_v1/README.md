@@ -66,3 +66,22 @@ uv run rag-baseline --model openai/text-embedding-3-small \
 Only the tune half is run by default (`--half tune`). The held-out half is run once, at the end, so its results never steer a tuning choice.
 
 Results: [`results/baseline-dense-openai_text-embedding-3-small-tune.json`](results/). Embeddings are cached in `data/cache/` (not committed).
+
+## Step 5: retrieval metrics
+
+`rag-metrics` scores a saved results file for every question with gold passages (k = 5):
+
+- **Recall@5:** share of gold passages found in the top 5. Rows with the same `need` are alternatives, so a group counts once.
+- **Precision@5:** right chunks in the top 5, divided by 5.
+- **MRR:** 1 / rank of the first right chunk (0 if none in the top 20).
+- **nDCG@5:** gain 1 per right chunk, discounted by log2(rank + 1), divided by the best possible ordering of the right chunks the role can see.
+
+```bash
+uv run rag-metrics results/baseline-dense-openai_text-embedding-3-small-tune.json
+```
+
+Dense baseline, tune half (22 questions with gold passages):
+
+| Recall@5 | Precision@5 | MRR | nDCG@5 |
+|---:|---:|---:|---:|
+| 0.955 | 0.255 | 0.879 | 0.851 |
