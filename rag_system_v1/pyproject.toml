@@ -16,6 +16,7 @@ rag-ingest = "rag_v1.ingest:main"
 rag-tokens = "rag_v1.token_estimate:main"
 rag-check-benchmark = "rag_v1.benchmark_check:main"
 rag-baseline = "rag_v1.baseline:main"
+rag-metrics = "rag_v1.metrics:main"
 
 [dependency-groups]
 dev = [
