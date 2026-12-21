@@ -119,20 +119,23 @@ def averages(scores: list[Scores]) -> dict[str, float]:
     return {m: sum(getattr(s, m) for s in scores) / len(scores) for m, _ in METRICS}
 
 
-def compare(before: list[Scores], after: list[Scores], names: tuple[str, str]) -> str:
-    """The four averages side by side, then every question whose scores changed."""
-    a, b = averages(before), averages(after)
-    w = max(len(n) for n in names) + 2
+def compare(runs: list[tuple[str, list[Scores]]]) -> str:
+    """The four averages of every run side by side, then every question whose
+    scores differ between the first run and the last."""
+    w = max(len(n) for n, _ in runs) + 2
     lines = [f"{'':<{w}}" + "".join(f"{label:>13}" for _, label in METRICS)]
-    for name, avg in zip(names, (a, b)):
+    avgs = [averages(sc) for _, sc in runs]
+    for (name, _), avg in zip(runs, avgs):
         lines.append(f"{name:<{w}}" + "".join(f"{avg[m]:>13.3f}" for m, _ in METRICS))
-    lines.append(f"{'change':<{w}}" + "".join(f"{b[m] - a[m]:>+13.3f}" for m, _ in METRICS))
+    (first, before), (last, after) = runs[0], runs[-1]
+    lines.append(f"{'last - first':<{w}}"
+                 + "".join(f"{avgs[-1][m] - avgs[0][m]:>+13.3f}" for m, _ in METRICS))
 
     old = {s.qid: s for s in before}
     moved = [(old[s.qid], s) for s in after
              if s.qid in old and any(abs(getattr(s, m) - getattr(old[s.qid], m)) > 1e-9
                                      for m, _ in METRICS)]
-    lines += ["", f"{len(moved)} question(s) moved (before -> after):"]
+    lines += ["", f"{len(moved)} question(s) differ ({first} -> {last}):"]
     lines.append(f"{'id':<4} {'':<6} " + " ".join(f"{label:>13}" for _, label in METRICS)
                  + f" {'right':>7}  question")
     for x, y in moved:
@@ -144,20 +147,26 @@ def compare(before: list[Scores], after: list[Scores], names: tuple[str, str]) -
     return "\n".join(lines)
 
 
+def run_name(run: dict) -> str:
+    return f"{run['run']['chunking']} {run['run'].get('retriever', 'dense')}"
+
+
 def compare_main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Compare two results files on the four metrics.")
-    parser.add_argument("before", type=Path)
-    parser.add_argument("after", type=Path)
+    parser = argparse.ArgumentParser(
+        description="Compare results files on the four metrics; questions that differ "
+                    "are listed between the first file and the last.")
+    parser.add_argument("results", type=Path, nargs="+")
     parser.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
     args = parser.parse_args(argv)
-    runs = [json.loads(p.read_text(encoding="utf-8")) for p in (args.before, args.after)]
-    halves = [{q["half"] for q in r["questions"]} for r in runs]
-    if halves[0] != halves[1]:
-        raise SystemExit(f"the two runs cover different halves: {halves[0]} vs {halves[1]}")
-    scores = [score_run(r, args.raw_dir) for r in runs]
-    names = tuple(r["run"]["chunking"] for r in runs)
-    print(f"half: {', '.join(sorted(halves[0]))}, {len(scores[1])} questions with gold passages\n")
-    print(compare(scores[0], scores[1], names))
+    if len(args.results) < 2:
+        parser.error("give at least two results files")
+    loaded = [json.loads(p.read_text(encoding="utf-8")) for p in args.results]
+    halves = [frozenset(q["half"] for q in r["questions"]) for r in loaded]
+    if len(set(halves)) > 1:
+        raise SystemExit(f"the runs cover different halves: {[sorted(h) for h in halves]}")
+    runs = [(run_name(r), score_run(r, args.raw_dir)) for r in loaded]
+    print(f"half: {', '.join(sorted(halves[0]))}, {len(runs[-1][1])} questions with gold passages\n")
+    print(compare(runs))
 
 
 def main(argv: list[str] | None = None) -> None:

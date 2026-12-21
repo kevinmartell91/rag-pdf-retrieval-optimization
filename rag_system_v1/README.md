@@ -109,3 +109,28 @@ Tune half, 22 questions with gold passages:
 
 - **Sections:** 11 questions moved. Eight got better (q19, q21, q23 and q39 now rank the answer first), but q01, q33 and q37 got worse. Short sections lose the words around them, so a neighboring section of the same article can outrank the right one.
 - **Context line:** 7 questions moved, with 5 better. q15 reaches full recall, which completes Recall@5 on the tune half, and q33 is back to rank 1. q27 and q39 slipped: for q27 a "Working with guests › Invite a guest" section now outranks "Getting started › Invite your team".
+
+## Step 7: keyword and hybrid search
+
+Two retrievers are added on top of the best setup so far (sections + context line). Both are scored on the tune half.
+
+- **Keyword (BM25):** Okapi BM25 (k1 = 1.5, b = 0.75) over the same text that is embedded, context line included. Tokens are lowercase letters and digits, with no stemming or stopwords.
+- **Hybrid:** the dense top 20 and the BM25 top 20, merged with reciprocal rank fusion. A chunk scores the sum of 1 / (60 + rank) over the lists it appears in.
+- **Access:** every retriever filters before ranking. BM25 even computes its term statistics only over the chunks the role may see, so staff pages can't shift a customer's ranking. An unknown role gets nothing.
+
+```bash
+uv run rag-baseline --chunking sections+context --retriever bm25          # no API calls
+uv run rag-baseline --chunking sections+context --retriever hybrid \
+  --model openai/text-embedding-3-small --api-key-env OPENROUTER_API_KEY --base-url https://openrouter.ai/api/v1
+uv run rag-compare <dense>.json <bm25>.json <hybrid>.json                 # differences: first vs last
+```
+
+Tune half, 22 questions with gold passages:
+
+| Retriever | Recall@5 | Precision@5 | MRR | nDCG@5 |
+|---|---:|---:|---:|---:|
+| Dense | **1.000** | **0.282** | **0.932** | **0.912** |
+| BM25 | 0.864 | 0.218 | 0.732 | 0.698 |
+| Hybrid (RRF) | 0.955 | 0.245 | 0.842 | 0.804 |
+
+Hybrid search doesn't help on this corpus. Of the 11 questions where hybrid and dense differ, hybrid wins 2 (q27 moves to rank 1, and q17), mixes on q01, and loses 8. The questions are written in customer words, such as "receipts" for invoices and "on the plane" for offline. Short questions also lean on words like "why", "my" and "how", which are rare in a help center and so score high. BM25 misses those, and fusion pulls weak keyword hits into the dense top 5. Dense stays the setup to beat.
