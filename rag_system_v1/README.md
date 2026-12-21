@@ -85,3 +85,27 @@ Dense baseline, tune half (22 questions with gold passages):
 | Recall@5 | Precision@5 | MRR | nDCG@5 |
 |---:|---:|---:|---:|
 | 0.955 | 0.255 | 0.879 | 0.851 |
+
+## Step 6: pre-retrieval chunking
+
+Two changes, made one at a time and scored on the tune half with the same metrics. The held-out half is not run.
+
+1. **Sections:** documents are cut at their `##` headings, one chunk per section (216 chunks of 5–70 words, against 90 fixed chunks). The intro before the first heading is its own section.
+2. **Sections + context line:** the same chunks, with one line naming the document and section put in front of each before it is embedded, e.g. `Document: The Pennant API. Section: Rate limits.` The line changes only what is embedded; a chunk is still judged right on its own text.
+
+```bash
+uv run rag-baseline --model openai/text-embedding-3-small --api-key-env OPENROUTER_API_KEY \
+  --base-url https://openrouter.ai/api/v1 --chunking sections          # or sections+context
+uv run rag-compare results/<before>.json results/<after>.json        # averages + questions that moved
+```
+
+Tune half, 22 questions with gold passages:
+
+| Setup | Recall@5 | Precision@5 | MRR | nDCG@5 |
+|---|---:|---:|---:|---:|
+| Fixed 80 words (step 4) | 0.955 | 0.255 | 0.879 | 0.851 |
+| Sections | 0.977 | 0.264 | 0.909 | 0.881 |
+| Sections + context line | **1.000** | **0.282** | **0.932** | **0.912** |
+
+- **Sections:** 11 questions moved. Eight got better (q19, q21, q23 and q39 now rank the answer first), but q01, q33 and q37 got worse. Short sections lose the words around them, so a neighboring section of the same article can outrank the right one.
+- **Context line:** 7 questions moved, with 5 better. q15 reaches full recall, which completes Recall@5 on the tune half, and q33 is back to rank 1. q27 and q39 slipped: for q27 a "Working with guests › Invite a guest" section now outranks "Getting started › Invite your team".

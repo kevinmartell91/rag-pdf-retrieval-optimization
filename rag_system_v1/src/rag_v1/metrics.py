@@ -23,12 +23,11 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import re
 from dataclasses import dataclass
 from pathlib import Path
 
 from rag_v1.benchmark import Gold, holds
-from rag_v1.chunking import fixed_word_chunks
+from rag_v1.chunking import make_chunks
 from rag_v1.ingest import DEFAULT_RAW_DIR, ROLE_CAN_SEE, load_corpus
 
 K = 5
@@ -71,8 +70,7 @@ def ndcg_at_k(results: list[dict], right_in_corpus: int, k: int = K) -> float:
 
 
 def score_run(run: dict, raw_dir: Path = DEFAULT_RAW_DIR, k: int = K) -> list[Scores]:
-    size = int(re.search(r"\d+", run["run"]["chunking"]).group())
-    chunks = fixed_word_chunks(load_corpus(raw_dir), size)
+    chunks = make_chunks(load_corpus(raw_dir), run["run"]["chunking"])
     scores = []
     for q in run["questions"]:
         if not q["golds"]:
@@ -111,6 +109,55 @@ def report(scores: list[Scores], k: int = K) -> str:
     lines.append("\n'right' = right chunks the role can see in the whole corpus "
                  f"(the most Precision@{k} can count).")
     return "\n".join(lines)
+
+
+METRICS = (("recall", f"Recall@{K}"), ("precision", f"Precision@{K}"),
+           ("rr", "MRR"), ("ndcg", f"nDCG@{K}"))
+
+
+def averages(scores: list[Scores]) -> dict[str, float]:
+    return {m: sum(getattr(s, m) for s in scores) / len(scores) for m, _ in METRICS}
+
+
+def compare(before: list[Scores], after: list[Scores], names: tuple[str, str]) -> str:
+    """The four averages side by side, then every question whose scores changed."""
+    a, b = averages(before), averages(after)
+    w = max(len(n) for n in names) + 2
+    lines = [f"{'':<{w}}" + "".join(f"{label:>13}" for _, label in METRICS)]
+    for name, avg in zip(names, (a, b)):
+        lines.append(f"{name:<{w}}" + "".join(f"{avg[m]:>13.3f}" for m, _ in METRICS))
+    lines.append(f"{'change':<{w}}" + "".join(f"{b[m] - a[m]:>+13.3f}" for m, _ in METRICS))
+
+    old = {s.qid: s for s in before}
+    moved = [(old[s.qid], s) for s in after
+             if s.qid in old and any(abs(getattr(s, m) - getattr(old[s.qid], m)) > 1e-9
+                                     for m, _ in METRICS)]
+    lines += ["", f"{len(moved)} question(s) moved (before -> after):"]
+    lines.append(f"{'id':<4} {'':<6} " + " ".join(f"{label:>13}" for _, label in METRICS)
+                 + f" {'right':>7}  question")
+    for x, y in moved:
+        verdict = ("better" if all(getattr(y, m) >= getattr(x, m) for m, _ in METRICS) else
+                   "worse" if all(getattr(y, m) <= getattr(x, m) for m, _ in METRICS) else "mixed")
+        cells = " ".join(f"{getattr(x, m):.2f}->{getattr(y, m):.2f}".rjust(13) for m, _ in METRICS)
+        q = y.question if len(y.question) <= 45 else y.question[:42] + "..."
+        lines.append(f"{y.qid:<4} {verdict:<6} {cells} {f'{x.right_in_corpus}->{y.right_in_corpus}':>7}  {q}")
+    return "\n".join(lines)
+
+
+def compare_main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Compare two results files on the four metrics.")
+    parser.add_argument("before", type=Path)
+    parser.add_argument("after", type=Path)
+    parser.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
+    args = parser.parse_args(argv)
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in (args.before, args.after)]
+    halves = [{q["half"] for q in r["questions"]} for r in runs]
+    if halves[0] != halves[1]:
+        raise SystemExit(f"the two runs cover different halves: {halves[0]} vs {halves[1]}")
+    scores = [score_run(r, args.raw_dir) for r in runs]
+    names = tuple(r["run"]["chunking"] for r in runs)
+    print(f"half: {', '.join(sorted(halves[0]))}, {len(scores[1])} questions with gold passages\n")
+    print(compare(scores[0], scores[1], names))
 
 
 def main(argv: list[str] | None = None) -> None:

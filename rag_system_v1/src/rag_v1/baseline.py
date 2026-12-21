@@ -1,4 +1,7 @@
-"""Dense baseline: fixed ~80-word chunks, embeddings, top-20 per question.
+"""Dense search over chunks: embeddings, top-20 per question.
+
+The chunking is chosen with --chunking (default "fixed-80", the step 4
+baseline; "sections" and "sections+context" are the step 6 changes).
 
 For each benchmark question of the chosen half (tune by default; held-out is
 run once, at the end), search as the question's role (staff-only questions as
@@ -17,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from rag_v1.benchmark import DEFAULT_CSV, Question, holds, load_benchmark
-from rag_v1.chunking import Chunk, fixed_word_chunks
+from rag_v1.chunking import Chunk, make_chunks
 from rag_v1.embeddings import Embedder, OpenAICompatibleEmbedder
 from rag_v1.ingest import DEFAULT_RAW_DIR, PACKAGE_ROOT, load_corpus
 from rag_v1.search import DenseIndex
@@ -27,7 +30,7 @@ RESULTS_DIR = PACKAGE_ROOT / "results"
 
 def evaluate(questions: list[Question], chunks: list[Chunk], embedder: Embedder,
              top_k: int = 20, cutoff: int = 5, threshold: float = 0.5) -> list[dict]:
-    index = DenseIndex(chunks, embedder.embed([c.text for c in chunks]))
+    index = DenseIndex(chunks, embedder.embed([c.embed_text for c in chunks]))
     qvecs = embedder.embed([q.text for q in questions])
 
     out = []
@@ -74,7 +77,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--api-key-env", required=True, help="env var holding the API key")
     parser.add_argument("--base-url", default=None, help="OpenAI-compatible base URL (default: OpenAI)")
     parser.add_argument("--env-file", type=Path, default=PACKAGE_ROOT.parent / ".env")
-    parser.add_argument("--chunk-words", type=int, default=80)
+    parser.add_argument("--chunking", default="fixed-80",
+                        help='"fixed-N", "sections" or "sections+context" (default: fixed-80)')
     parser.add_argument("--top-k", type=int, default=20)
     parser.add_argument("--csv", type=Path, default=DEFAULT_CSV)
     parser.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
@@ -87,17 +91,18 @@ def main(argv: list[str] | None = None) -> None:
         from dotenv import load_dotenv
         load_dotenv(args.env_file)
 
-    chunks = fixed_word_chunks(load_corpus(args.raw_dir), args.chunk_words)
+    chunks = make_chunks(load_corpus(args.raw_dir), args.chunking)
     questions = [q for q in load_benchmark(args.csv) if args.half in ("all", q.half)]
     embedder = OpenAICompatibleEmbedder(args.model, args.api_key_env, args.base_url)
     rows = evaluate(questions, chunks, embedder, args.top_k)
 
-    out = args.out or RESULTS_DIR / f"baseline-dense-{args.model.replace('/', '_')}-{args.half}.json"
+    setup = "baseline" if args.chunking == "fixed-80" else args.chunking.replace("+", "-")
+    out = args.out or RESULTS_DIR / f"{setup}-dense-{args.model.replace('/', '_')}-{args.half}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({
         "run": {"created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "model": args.model, "base_url": args.base_url,
-                "chunking": f"fixed {args.chunk_words} words", "chunks": len(chunks),
+                "chunking": args.chunking, "chunks": len(chunks),
                 "half": args.half, "top_k": args.top_k, "right_if_holds": "at least half of a gold passage"},
         "questions": rows,
     }, indent=1, ensure_ascii=False), encoding="utf-8")
