@@ -79,3 +79,12 @@ def test_context_line_only_changes_what_is_embedded():
     assert first.embed_text == f"Document: {docs[0].title}. Section: Introduction.\n{first.text}"
     named = next(c for c in ctx if "Change your email address" in c.context)
     assert named.context == "Document: Account settings. Section: Change your email address."
+
+
+def test_bm25_and_hybrid_end_to_end_without_api():
+    chunks = make_chunks(load_corpus(DEFAULT_RAW_DIR), "sections+context")
+    questions = load_benchmark(DEFAULT_CSV)
+    for retriever, embedder in (("bm25", None), ("hybrid", FakeEmbedder())):
+        rows = evaluate(questions, chunks, embedder, retriever=retriever)
+        assert all(r.get("public_role_staff_chunks", 0) == 0 for r in rows)
+        assert all(x["access"] == "public" for r in rows if r["role"] == "public" for x in r["results"])

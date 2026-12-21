@@ -1,0 +1,4569 @@
+{
+ "run": {
+  "created": "2026-12-21T06:51:00+00:00",
+  "retriever": "hybrid",
+  "model": "openai/text-embedding-3-small",
+  "base_url": "https://openrouter.ai/api/v1",
+  "chunking": "sections+context",
+  "chunks": 216,
+  "half": "tune",
+  "top_k": 20,
+  "right_if_holds": "at least half of a gold passage"
+ },
+ "questions": [
+  {
+   "qid": "q01",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I deleted a note by accident last week. Can I still get it back?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "trash-and-restore",
+     "passage": "Notes stay in the Trash for 30 days on every plan."
+    },
+    {
+     "need": 1,
+     "doc": "trash-and-restore",
+     "passage": "Open Trash at the bottom of the sidebar, find the note, and choose Restore."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/trash-and-restore::1",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0325,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/trash-and-restore::4",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0323,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/trash-and-restore::0",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0313,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/delete-account::2",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.0291,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/trash-and-restore::3",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0287,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/version-history::0",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.028,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/version-history::2",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.027,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/workspace-settings::4",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0161,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/trash-and-restore::2",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/version-history::3",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/search-in-pennant::3",
+     "doc": "search-in-pennant",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/change-plan::3",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/delete-account::3",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/folders-and-tags::2",
+     "doc": "folders-and-tags",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/webhooks::1",
+     "doc": "webhooks",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/data-privacy::4",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::4",
+     "doc": "performance-troubleshooting",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/export-your-data::0",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/api-errors::2",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/offline-mode::1",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q03",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I worked on a note on the plane and now there are two copies of it. Why?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "offline-mode",
+     "passage": "If you and someone else change the same note while one of you is offline, Pennant keeps both versions. Your version is saved as a second note called \"Note title (conflicted copy)\" next to the original."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 2,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/search-in-pennant::3",
+     "doc": "search-in-pennant",
+     "access": "public",
+     "score": 0.0323,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/offline-mode::3",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0318,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::2",
+     "doc": "keyboard-shortcuts",
+     "access": "public",
+     "score": 0.0291,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/offline-mode::1",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0284,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/public-links::1",
+     "doc": "public-links",
+     "access": "public",
+     "score": 0.0275,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/trash-and-restore::1",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0267,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/two-factor-authentication::1",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0159,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::1",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/two-factor-authentication::4",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/export-your-data::0",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/version-history::1",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/getting-started::3",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/templates::2",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/api-overview::3",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/trash-and-restore::4",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/editor-basics::4",
+     "doc": "editor-basics",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/version-history::3",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/version-history::0",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::2",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/export-your-data::1",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q05",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "My new phone doesn't have the code app anymore and I can't log in.",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "two-factor-authentication",
+     "passage": "If you no longer have the phone with your authenticator app, sign in with your password and enter one of your backup codes instead of the six-digit code."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0328,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/two-factor-authentication::2",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0306,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/two-factor-authentication::1",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0304,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::2",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0292,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/mobile-app::0",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0291,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/mobile-app::2",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.028,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/two-factor-authentication::0",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0274,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/offline-mode::0",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0272,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::0",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::2",
+     "doc": "release-notes-2026-10",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::2",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/security-overview::3",
+     "doc": "security-overview",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::1",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::1",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::3",
+     "doc": "keyboard-shortcuts",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::3",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::2",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::3",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::0",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q07",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "How big can an attachment be on the free plan?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "attachments-and-file-limits",
+     "passage": "On the Free plan each file can be up to 20 MB."
+    },
+    {
+     "need": 1,
+     "doc": "plans-and-pricing",
+     "passage": "Up to 3 members in a workspace, 5 GB of storage in total, files up to 20 MB each, and 7 days of version history."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::1",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.0328,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::2",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.0311,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/guests::1",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0308,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/version-history::2",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0294,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/plans-and-pricing::4",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0293,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/ask-pennant::1",
+     "doc": "ask-pennant",
+     "access": "public",
+     "score": 0.0292,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/change-plan::3",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.029,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/plans-and-pricing::1",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0159,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/plans-and-pricing::2",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/plans-and-pricing::3",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/getting-started::4",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::0",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::3",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::1",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/trash-and-restore::2",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::4",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/data-privacy::1",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::0",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::2",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0137,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q09",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "Which version of macOS do I need for the desktop app?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "desktop-and-mobile-apps",
+     "passage": "The desktop app needs macOS 13 or later, or Windows 10 (64-bit) or later."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::1",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0328,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::2",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0323,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::0",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0315,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/offline-mode::1",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0301,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/mobile-app::0",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0296,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/offline-mode::0",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0293,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/notifications-and-reminders::1",
+     "doc": "notifications-and-reminders",
+     "access": "public",
+     "score": 0.0292,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::3",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.029,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::1",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0287,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/getting-started::0",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0282,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::2",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0265,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/plans-and-pricing::1",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.026,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::0",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.026,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/mobile-app::4",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::0",
+     "doc": "keyboard-shortcuts",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::3",
+     "doc": "performance-troubleshooting",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/version-history::2",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::3",
+     "doc": "release-notes-2026-10",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::4",
+     "doc": "performance-troubleshooting",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q11",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "The link in the export email doesn't work anymore.",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "export-your-data",
+     "passage": "The download link in the email works for 7 days. After that, start a new export."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/export-your-data::3",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.0328,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/account-settings::1",
+     "doc": "account-settings",
+     "access": "public",
+     "score": 0.0313,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/export-your-data::2",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.0308,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::1",
+     "doc": "release-notes-2026-10",
+     "access": "public",
+     "score": 0.0304,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/export-your-data::1",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.0304,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::1",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0293,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/export-your-data::0",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.0286,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/public-links::4",
+     "doc": "public-links",
+     "access": "public",
+     "score": 0.0281,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/editor-basics::4",
+     "doc": "editor-basics",
+     "access": "public",
+     "score": 0.0276,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/import-from-other-apps::3",
+     "doc": "import-from-other-apps",
+     "access": "public",
+     "score": 0.0258,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::0",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0159,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::2",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::3",
+     "doc": "release-notes-2026-10",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::3",
+     "doc": "keyboard-shortcuts",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/getting-started::4",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::3",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::2",
+     "doc": "release-notes-2026-10",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/notifications-and-reminders::3",
+     "doc": "notifications-and-reminders",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::4",
+     "doc": "keyboard-shortcuts",
+     "access": "public",
+     "score": 0.0137,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q13",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "We're on Plus. How many API calls can we make per minute, and what should our code do when it goes over?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "api-overview",
+     "passage": "The API allows 60 requests per minute per workspace on the Plus plan and 300 requests per minute on the Team plan."
+    },
+    {
+     "need": 2,
+     "doc": "api-errors",
+     "passage": "Wait the number of seconds given in the Retry-After header, then send the request again."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 2,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::1",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0328,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/api-overview::2",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0323,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/plans-and-pricing::2",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0306,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/ask-pennant::1",
+     "doc": "ask-pennant",
+     "access": "public",
+     "score": 0.0299,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/api-errors::4",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0291,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/api-errors::3",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.029,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/api-overview::1",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0284,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/api-errors::0",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0282,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/api-overview::0",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0277,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::2",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0274,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::2",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0272,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/api-overview::3",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0271,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/plans-and-pricing::0",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0269,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/guests::1",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0159,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/data-privacy::3",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/data-privacy::0",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/integrations::4",
+     "doc": "integrations",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/two-factor-authentication::2",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/api-overview::4",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::1",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.0137,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q15",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "We're downgrading from Team to Plus. Can we still restore a version of a note from six months ago?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "change-plan",
+     "passage": "Version history older than the new plan allows is hidden, not removed"
+    },
+    {
+     "need": 2,
+     "doc": "version-history",
+     "passage": "The Plus plan keeps 90 days."
+    },
+    {
+     "need": 2,
+     "doc": "plans-and-pricing",
+     "passage": "100 GB of storage, files up to 250 MB, 90 days of version history, up to 5 guests, and access to the API."
+    }
+   ],
+   "golds_in_top5": 2,
+   "first_right_rank": 2,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/version-history::3",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0325,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/version-history::2",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0323,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::2",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.032,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/trash-and-restore::1",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0305,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/change-plan::3",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0295,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/version-history::0",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0286,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/change-plan::2",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0278,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::2",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0262,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/trash-and-restore::4",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::4",
+     "doc": "performance-troubleshooting",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/integrations::4",
+     "doc": "integrations",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/trash-and-restore::2",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/two-factor-authentication::4",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::1",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/security-overview::3",
+     "doc": "security-overview",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/trash-and-restore::3",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/trash-and-restore::0",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/change-plan::0",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/export-your-data::0",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.0137,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q17",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "What happens to our workspace if we move to the Free plan?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "change-plan",
+     "passage": "To move a workspace to the Free plan, first remove members until there are no more than 3."
+    },
+    {
+     "need": 2,
+     "doc": "change-plan",
+     "passage": "Guests lose access when the workspace moves to the Free plan"
+    },
+    {
+     "need": 2,
+     "doc": "guests",
+     "passage": "The Free plan does not include guests."
+    }
+   ],
+   "golds_in_top5": 2,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/change-plan::2",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0325,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/change-plan::3",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0323,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/plans-and-pricing::4",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0318,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/data-privacy::1",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0313,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::0",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0299,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/guests::1",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0297,
+     "golds_held": [
+      2
+     ]
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::3",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0278,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/delete-account::1",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.0262,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/plans-and-pricing::1",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/data-privacy::3",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/change-plan::0",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/getting-started::1",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::2",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/members-and-seats::0",
+     "doc": "members-and-seats",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::4",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/data-privacy::0",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/webhooks::0",
+     "doc": "webhooks",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::2",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/billing-and-invoices::4",
+     "doc": "billing-and-invoices",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/workspace-settings::4",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0137,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q19",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I want everyone on my team to have to type a code from their phone when they log in.",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "two-factor-authentication",
+     "passage": "On the Plus and Team plans, Admins can require every member to use 2FA from Settings → Security."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/two-factor-authentication::4",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.032,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0313,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/two-factor-authentication::0",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0306,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/two-factor-authentication::2",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.03,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/two-factor-authentication::1",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0293,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/security-overview::3",
+     "doc": "security-overview",
+     "access": "public",
+     "score": 0.0291,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/mobile-app::0",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0284,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::3",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0273,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0265,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::1",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0164,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/sharing-and-permissions::0",
+     "doc": "sharing-and-permissions",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/mobile-app::2",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/members-and-seats::2",
+     "doc": "members-and-seats",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/single-sign-on::3",
+     "doc": "single-sign-on",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::3",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::4",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/single-sign-on::0",
+     "doc": "single-sign-on",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/offline-mode::1",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/getting-started::4",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::4",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q21",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I forgot to cancel and my yearly plan renewed a month ago. Can I get a refund?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "refunds-and-cancellation",
+     "passage": "After 14 days, yearly payments are not refunded, but you keep the paid plan until the end of the year you paid for."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::2",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0328,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::1",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0323,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::0",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0317,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/delete-account::1",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.0303,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::4",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0297,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::3",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0293,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/plans-and-pricing::2",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0289,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/workspace-settings::4",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0282,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::1",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0277,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/billing-and-invoices::0",
+     "doc": "billing-and-invoices",
+     "access": "public",
+     "score": 0.0274,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/plans-and-pricing::4",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0272,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/delete-account::2",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/ask-pennant::1",
+     "doc": "ask-pennant",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/change-plan::1",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/plans-and-pricing::3",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/change-plan::2",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/security-overview::2",
+     "doc": "security-overview",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/change-plan::0",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::1",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0135,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/change-plan::3",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0133,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q23",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "app keeps saying SYNC-413",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "sync-troubleshooting",
+     "passage": "SYNC-413: an attachment is larger than your plan's file limit and was not uploaded."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::2",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0328,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::1",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0323,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::0",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0313,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::3",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0308,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::3",
+     "doc": "release-notes-2026-10",
+     "access": "public",
+     "score": 0.0296,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::1",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0287,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::2",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0276,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/mobile-app::2",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0273,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/import-from-other-apps::0",
+     "doc": "import-from-other-apps",
+     "access": "public",
+     "score": 0.0271,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::0",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.026,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/offline-mode::0",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0258,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/version-history::2",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::3",
+     "doc": "performance-troubleshooting",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/api-errors::2",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/offline-mode::1",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::4",
+     "doc": "performance-troubleshooting",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/templates::2",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::1",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/api-errors::4",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/integrations::2",
+     "doc": "integrations",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q25",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "how do i get a pdf of a note",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "export-your-data",
+     "passage": "Open the note and choose ••• → Export. Pick Markdown, PDF or HTML."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 2,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::1",
+     "doc": "release-notes-2026-10",
+     "access": "public",
+     "score": 0.0323,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/export-your-data::1",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.032,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::2",
+     "doc": "keyboard-shortcuts",
+     "access": "public",
+     "score": 0.0268,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/guests::2",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0267,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/trash-and-restore::1",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0256,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::3",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.0161,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/security-overview::0",
+     "doc": "security-overview",
+     "access": "public",
+     "score": 0.0161,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/version-history::1",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0159,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/public-links::0",
+     "doc": "public-links",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/public-links::1",
+     "doc": "public-links",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/guests::1",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::0",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/version-history::2",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/templates::2",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/mobile-app::4",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/export-your-data::0",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::2",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/getting-started::3",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::0",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/offline-mode::1",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q27",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "my coworker says the invite link I sent her has expired",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "getting-started",
+     "passage": "Each person gets an email with a link that is valid for 7 days."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/getting-started::4",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0323,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::1",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.032,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/export-your-data::3",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.031,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::2",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0296,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/guests::2",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0292,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/guests::1",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0267,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/public-links::4",
+     "doc": "public-links",
+     "access": "public",
+     "score": 0.0264,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/account-settings::1",
+     "doc": "account-settings",
+     "access": "public",
+     "score": 0.0264,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::0",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0159,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::0",
+     "doc": "keyboard-shortcuts",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::4",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/public-links::3",
+     "doc": "public-links",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::0",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/guests::3",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/api-errors::3",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/guests::0",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::2",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::1",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/api-errors::1",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q29",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I moved an event in Google Calendar but the task in Pennant still has the old date",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "integrations",
+     "passage": "The sync goes one way: changes in Pennant show in the calendar, but moving an event in the calendar does not change the task."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/integrations::2",
+     "doc": "integrations",
+     "access": "public",
+     "score": 0.0328,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::2",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0315,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/getting-started::0",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0303,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/templates::4",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.0296,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::4",
+     "doc": "performance-troubleshooting",
+     "access": "public",
+     "score": 0.0295,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/single-sign-on::3",
+     "doc": "single-sign-on",
+     "access": "public",
+     "score": 0.0161,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/mobile-app::3",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0159,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/workspace-settings::2",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0159,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/account-settings::3",
+     "doc": "account-settings",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::3",
+     "doc": "performance-troubleshooting",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::3",
+     "doc": "keyboard-shortcuts",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/account-settings::1",
+     "doc": "account-settings",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/getting-started::2",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::3",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/offline-mode::3",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/folders-and-tags::4",
+     "doc": "folders-and-tags",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/import-from-other-apps::0",
+     "doc": "import-from-other-apps",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/change-plan::1",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/notifications-and-reminders::0",
+     "doc": "notifications-and-reminders",
+     "access": "public",
+     "score": 0.0137,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q31",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "where are my old receipts",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "billing-and-invoices",
+     "passage": "You can download past invoices as PDF files from Settings → Billing → Invoices."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 5,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::3",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0289,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/data-privacy::3",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0284,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/notifications-and-reminders::1",
+     "doc": "notifications-and-reminders",
+     "access": "public",
+     "score": 0.028,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::3",
+     "doc": "performance-troubleshooting",
+     "access": "public",
+     "score": 0.0253,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/billing-and-invoices::2",
+     "doc": "billing-and-invoices",
+     "access": "public",
+     "score": 0.0164,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::0",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0164,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::4",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0161,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/data-privacy::0",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0161,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::3",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0159,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::2",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0159,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/billing-and-invoices::3",
+     "doc": "billing-and-invoices",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/data-privacy::1",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/import-from-other-apps::4",
+     "doc": "import-from-other-apps",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::4",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/trash-and-restore::4",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/workspace-settings::2",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/version-history::2",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/version-history::3",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::1",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::1",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q33",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "api returns 429",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "api-errors",
+     "passage": "You went over the rate limit for your plan. Wait the number of seconds given in the Retry-After header, then send the request again."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/api-errors::3",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0328,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/api-errors::0",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.031,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/api-overview::4",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0308,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/api-errors::4",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0306,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/api-errors::1",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0306,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::1",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0299,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/api-overview::2",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0299,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/api-overview::0",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0296,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/api-errors::2",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0293,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/api-overview::1",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0285,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/api-overview::3",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0284,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/webhooks::0",
+     "doc": "webhooks",
+     "access": "public",
+     "score": 0.0271,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/webhooks::3",
+     "doc": "webhooks",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::2",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/security-overview::4",
+     "doc": "security-overview",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/integrations::4",
+     "doc": "integrations",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/billing-and-invoices::4",
+     "doc": "billing-and-invoices",
+     "access": "public",
+     "score": 0.0135,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/plans-and-pricing::2",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0135,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/plans-and-pricing::1",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0133,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/webhooks::2",
+     "doc": "webhooks",
+     "access": "public",
+     "score": 0.0132,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q35",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I want my meeting template to put today's date in by itself",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "templates",
+     "passage": "{{date}} is filled in with today's date automatically."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/templates::4",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.0328,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/templates::1",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.0323,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/templates::0",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.0317,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::2",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0308,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::1",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0306,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/templates::2",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.0301,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/mobile-app::3",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0285,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::4",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0284,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/templates::3",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.0273,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0265,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/public-links::3",
+     "doc": "public-links",
+     "access": "public",
+     "score": 0.026,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::0",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0258,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::3",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::2",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::3",
+     "doc": "keyboard-shortcuts",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/api-overview::1",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/webhooks::1",
+     "doc": "webhooks",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::3",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/notifications-and-reminders::2",
+     "doc": "notifications-and-reminders",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::2",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q37",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "What would Team cost for 8 of us paying yearly, and can we pay by bank transfer?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "plans-and-pricing",
+     "passage": "$12 per member per month when billed yearly, or $15 when billed monthly."
+    },
+    {
+     "need": 2,
+     "doc": "billing-and-invoices",
+     "passage": "Team workspaces with 10 or more members that pay yearly can also pay by bank transfer against an invoice."
+    }
+   ],
+   "golds_in_top5": 2,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/billing-and-invoices::1",
+     "doc": "billing-and-invoices",
+     "access": "public",
+     "score": 0.0328,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/plans-and-pricing::0",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0317,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/plans-and-pricing::2",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0312,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/members-and-seats::0",
+     "doc": "members-and-seats",
+     "access": "public",
+     "score": 0.0303,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/plans-and-pricing::3",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.03,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::2",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0285,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::2",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0256,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/delete-account::1",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.0161,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/plans-and-pricing::1",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/plans-and-pricing::4",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::4",
+     "doc": "performance-troubleshooting",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/members-and-seats::1",
+     "doc": "members-and-seats",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/change-plan::1",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/getting-started::4",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/workspace-settings::2",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::1",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/single-sign-on::1",
+     "doc": "single-sign-on",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/members-and-seats::4",
+     "doc": "members-and-seats",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/guests::1",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q39",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "My phone was stolen. How do I sign it out and keep my account safe?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "sign-in-and-passwords",
+     "passage": "Pennant signs you out of all devices when you change your password or when an Admin resets your session."
+    },
+    {
+     "need": 2,
+     "doc": "two-factor-authentication",
+     "passage": "Scan the QR code with an authenticator app such as Google Authenticator, 1Password or Authy, and type the six-digit code it shows."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 3,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/two-factor-authentication::0",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0309,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/delete-account::2",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.0303,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::3",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0297,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::2",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0294,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/mobile-app::4",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0292,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::2",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0291,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/delete-account::1",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.0289,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/two-factor-authentication::2",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0288,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/single-sign-on::3",
+     "doc": "single-sign-on",
+     "access": "public",
+     "score": 0.0284,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::1",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0275,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/account-settings::1",
+     "doc": "account-settings",
+     "access": "public",
+     "score": 0.027,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0161,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/mobile-app::2",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/data-privacy::0",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/two-factor-authentication::1",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::0",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/data-privacy::3",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/trash-and-restore::1",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/delete-account::0",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/offline-mode::0",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q41",
+   "half": "tune",
+   "type": "not found",
+   "role": "public",
+   "question": "Can I change the font in the editor?",
+   "golds": [],
+   "golds_in_top5": 0,
+   "first_right_rank": null,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/editor-basics::0",
+     "doc": "editor-basics",
+     "access": "public",
+     "score": 0.0328,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/editor-basics::2",
+     "doc": "editor-basics",
+     "access": "public",
+     "score": 0.0311,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/editor-basics::3",
+     "doc": "editor-basics",
+     "access": "public",
+     "score": 0.0305,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/change-plan::0",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0302,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/editor-basics::1",
+     "doc": "editor-basics",
+     "access": "public",
+     "score": 0.0302,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/editor-basics::4",
+     "doc": "editor-basics",
+     "access": "public",
+     "score": 0.0296,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/workspace-settings::0",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0296,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/sharing-and-permissions::2",
+     "doc": "sharing-and-permissions",
+     "access": "public",
+     "score": 0.028,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/workspace-settings::1",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0272,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/version-history::1",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0258,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/comments-and-mentions::1",
+     "doc": "comments-and-mentions",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/integrations::2",
+     "doc": "integrations",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/account-settings::4",
+     "doc": "account-settings",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/notifications-and-reminders::2",
+     "doc": "notifications-and-reminders",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/version-history::4",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::4",
+     "doc": "keyboard-shortcuts",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::1",
+     "doc": "release-notes-2026-10",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/offline-mode::2",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/billing-and-invoices::0",
+     "doc": "billing-and-invoices",
+     "access": "public",
+     "score": 0.0139,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::3",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0137,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q43",
+   "half": "tune",
+   "type": "not found",
+   "role": "public",
+   "question": "How many notes can one workspace hold?",
+   "golds": [],
+   "golds_in_top5": 0,
+   "first_right_rank": null,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/export-your-data::0",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.0317,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::2",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.0299,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/sharing-and-permissions::1",
+     "doc": "sharing-and-permissions",
+     "access": "public",
+     "score": 0.0299,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/workspace-settings::3",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0299,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/sharing-and-permissions::2",
+     "doc": "sharing-and-permissions",
+     "access": "public",
+     "score": 0.0294,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::2",
+     "doc": "performance-troubleshooting",
+     "access": "public",
+     "score": 0.0284,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/search-in-pennant::0",
+     "doc": "search-in-pennant",
+     "access": "public",
+     "score": 0.0283,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/search-in-pennant::3",
+     "doc": "search-in-pennant",
+     "access": "public",
+     "score": 0.0278,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/workspace-settings::2",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0274,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/members-and-seats::4",
+     "doc": "members-and-seats",
+     "access": "public",
+     "score": 0.0272,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/folders-and-tags::1",
+     "doc": "folders-and-tags",
+     "access": "public",
+     "score": 0.0252,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/folders-and-tags::0",
+     "doc": "folders-and-tags",
+     "access": "public",
+     "score": 0.0164,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/sharing-and-permissions::0",
+     "doc": "sharing-and-permissions",
+     "access": "public",
+     "score": 0.0161,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/guests::1",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0161,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/export-your-data::2",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/security-overview::0",
+     "doc": "security-overview",
+     "access": "public",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/getting-started::2",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/workspace-settings::1",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/trash-and-restore::2",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/workspace-settings::0",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q45",
+   "half": "tune",
+   "type": "not found",
+   "role": "public",
+   "question": "What's the phone number for customer support?",
+   "golds": [],
+   "golds_in_top5": 0,
+   "first_right_rank": null,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0318,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::3",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0315,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::4",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0311,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/mobile-app::0",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0294,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/api-errors::3",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0279,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/data-privacy::4",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.0268,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::1",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0252,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/mobile-app::4",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0161,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/two-factor-authentication::2",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0159,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::2",
+     "doc": "release-notes-2026-10",
+     "access": "public",
+     "score": 0.0159,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::2",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::0",
+     "doc": "release-notes-2026-10",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/security-overview::4",
+     "doc": "security-overview",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::1",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::2",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/two-factor-authentication::1",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::1",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::2",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::2",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    }
+   ]
+  },
+  {
+   "qid": "q47",
+   "half": "tune",
+   "type": "staff only",
+   "role": "staff",
+   "question": "Team customer says we were down a lot last month. what credit do they get?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "staff-outage-credits",
+     "passage": "If uptime in a month was below 99.9%, Team workspaces get a credit of 10% of that month's charge. Below 99.0%, the credit is 25%."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/staff-outage-credits::1",
+     "doc": "staff-outage-credits",
+     "access": "staff",
+     "score": 0.0328,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/staff-outage-credits::2",
+     "doc": "staff-outage-credits",
+     "access": "staff",
+     "score": 0.0323,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::3",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0285,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/staff-refund-exceptions::0",
+     "doc": "staff-refund-exceptions",
+     "access": "staff",
+     "score": 0.0283,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::4",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0282,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/plans-and-pricing::0",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0253,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/staff-outage-credits::0",
+     "doc": "staff-outage-credits",
+     "access": "staff",
+     "score": 0.0159,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/staff-refund-exceptions::3",
+     "doc": "staff-refund-exceptions",
+     "access": "staff",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::2",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0156,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/staff-refund-exceptions::1",
+     "doc": "staff-refund-exceptions",
+     "access": "staff",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/staff-escalation-guide::2",
+     "doc": "staff-escalation-guide",
+     "access": "staff",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/staff-2fa-lockout-runbook::1",
+     "doc": "staff-2fa-lockout-runbook",
+     "access": "staff",
+     "score": 0.0152,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/staff-refund-exceptions::2",
+     "doc": "staff-refund-exceptions",
+     "access": "staff",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/guests::1",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::1",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/change-plan::1",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/staff-2fa-lockout-runbook::0",
+     "doc": "staff-2fa-lockout-runbook",
+     "access": "staff",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/change-plan::2",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::3",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/billing-and-invoices::4",
+     "doc": "billing-and-invoices",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    }
+   ],
+   "public_role_staff_chunks": 0
+  },
+  {
+   "qid": "q49",
+   "half": "tune",
+   "type": "staff only",
+   "role": "staff",
+   "question": "Customer's yearly plan renewed 3 weeks ago, they forgot to cancel and haven't opened Pennant since. Can we refund?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "refunds-and-cancellation",
+     "passage": "After 14 days, yearly payments are not refunded, but you keep the paid plan until the end of the year you paid for."
+    },
+    {
+     "need": 2,
+     "doc": "staff-refund-exceptions",
+     "passage": "An agent may refund a yearly charge after the 14-day window, up to $200, in three cases"
+    },
+    {
+     "need": 2,
+     "doc": "staff-refund-exceptions",
+     "passage": "the customer forgot to cancel and has not opened the workspace since the renewal"
+    }
+   ],
+   "golds_in_top5": 3,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/staff-refund-exceptions::1",
+     "doc": "staff-refund-exceptions",
+     "access": "staff",
+     "score": 0.0328,
+     "golds_held": [
+      1,
+      2
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::2",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0323,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::0",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0308,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::4",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0308,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/staff-refund-exceptions::3",
+     "doc": "staff-refund-exceptions",
+     "access": "staff",
+     "score": 0.0298,
+     "golds_held": []
+    },
+    {
+     "rank": 6,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::3",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0297,
+     "golds_held": []
+    },
+    {
+     "rank": 7,
+     "chunk_id": "pennant-help-center/security-overview::2",
+     "doc": "security-overview",
+     "access": "public",
+     "score": 0.0296,
+     "golds_held": []
+    },
+    {
+     "rank": 8,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::1",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0281,
+     "golds_held": []
+    },
+    {
+     "rank": 9,
+     "chunk_id": "pennant-help-center/getting-started::4",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.028,
+     "golds_held": []
+    },
+    {
+     "rank": 10,
+     "chunk_id": "pennant-help-center/getting-started::1",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0267,
+     "golds_held": []
+    },
+    {
+     "rank": 11,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::1",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0154,
+     "golds_held": []
+    },
+    {
+     "rank": 12,
+     "chunk_id": "pennant-help-center/billing-and-invoices::1",
+     "doc": "billing-and-invoices",
+     "access": "public",
+     "score": 0.0149,
+     "golds_held": []
+    },
+    {
+     "rank": 13,
+     "chunk_id": "pennant-help-center/plans-and-pricing::0",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    },
+    {
+     "rank": 14,
+     "chunk_id": "pennant-help-center/staff-escalation-guide::2",
+     "doc": "staff-escalation-guide",
+     "access": "staff",
+     "score": 0.0145,
+     "golds_held": []
+    },
+    {
+     "rank": 15,
+     "chunk_id": "pennant-help-center/security-overview::4",
+     "doc": "security-overview",
+     "access": "public",
+     "score": 0.0143,
+     "golds_held": []
+    },
+    {
+     "rank": 16,
+     "chunk_id": "pennant-help-center/security-overview::3",
+     "doc": "security-overview",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 17,
+     "chunk_id": "pennant-help-center/guests::1",
+     "doc": "guests",
+     "access": "public",
+     "score": 0.0141,
+     "golds_held": []
+    },
+    {
+     "rank": 18,
+     "chunk_id": "pennant-help-center/delete-account::0",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.0137,
+     "golds_held": []
+    },
+    {
+     "rank": 19,
+     "chunk_id": "pennant-help-center/delete-account::1",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.0137,
+     "golds_held": []
+    },
+    {
+     "rank": 20,
+     "chunk_id": "pennant-help-center/api-overview::2",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0135,
+     "golds_held": []
+    }
+   ],
+   "public_role_staff_chunks": 0
+  }
+ ]
+}

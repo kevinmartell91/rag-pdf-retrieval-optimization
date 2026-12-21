@@ -1,7 +1,9 @@
-"""Dense search over chunks: embeddings, top-20 per question.
+"""Search over chunks and keep the top 20 per question: dense, keyword or hybrid.
 
 The chunking is chosen with --chunking (default "fixed-80", the step 4
-baseline; "sections" and "sections+context" are the step 6 changes).
+baseline; "sections" and "sections+context" are the step 6 changes), the
+retriever with --retriever (dense, bm25, or hybrid: both merged with
+reciprocal rank fusion).
 
 For each benchmark question of the chosen half (tune by default; held-out is
 run once, at the end), search as the question's role (staff-only questions as
@@ -23,19 +25,39 @@ from rag_v1.benchmark import DEFAULT_CSV, Question, holds, load_benchmark
 from rag_v1.chunking import Chunk, make_chunks
 from rag_v1.embeddings import Embedder, OpenAICompatibleEmbedder
 from rag_v1.ingest import DEFAULT_RAW_DIR, PACKAGE_ROOT, load_corpus
-from rag_v1.search import DenseIndex
+from rag_v1.search import BM25Index, DenseIndex, HybridIndex
 
 RESULTS_DIR = PACKAGE_ROOT / "results"
 
 
-def evaluate(questions: list[Question], chunks: list[Chunk], embedder: Embedder,
-             top_k: int = 20, cutoff: int = 5, threshold: float = 0.5) -> list[dict]:
-    index = DenseIndex(chunks, embedder.embed([c.embed_text for c in chunks]))
-    qvecs = embedder.embed([q.text for q in questions])
+RETRIEVERS = ("dense", "bm25", "hybrid")
+
+
+def make_search(retriever: str, chunks: list[Chunk], questions: list[Question],
+                embedder: Embedder | None):
+    """Return search(question_index, role, k) for the chosen retriever."""
+    if retriever not in RETRIEVERS:
+        raise ValueError(f"unknown retriever {retriever!r}; expected one of {RETRIEVERS}")
+    texts = [q.text for q in questions]
+    if retriever == "bm25":
+        bm25 = BM25Index(chunks)
+        return lambda i, role, k: bm25.search(texts[i], role, k)
+    dense = DenseIndex(chunks, embedder.embed([c.embed_text for c in chunks]))
+    qvecs = embedder.embed(texts)
+    if retriever == "dense":
+        return lambda i, role, k: dense.search(qvecs[i], role, k)
+    hybrid = HybridIndex(dense, BM25Index(chunks), depth=20)
+    return lambda i, role, k: hybrid.search(texts[i], qvecs[i], role, k)
+
+
+def evaluate(questions: list[Question], chunks: list[Chunk], embedder: Embedder | None,
+             top_k: int = 20, cutoff: int = 5, threshold: float = 0.5,
+             retriever: str = "dense") -> list[dict]:
+    search = make_search(retriever, chunks, questions, embedder)
 
     out = []
-    for q, qvec in zip(questions, qvecs):
-        hits = index.search(qvec, q.role, top_k)
+    for qi, q in enumerate(questions):
+        hits = search(qi, q.role, top_k)
         results = []
         for rank, (chunk, score) in enumerate(hits, start=1):
             right = [i for i, g in enumerate(q.golds) if holds(chunk.doc, chunk.text, g, threshold)]
@@ -52,7 +74,7 @@ def evaluate(questions: list[Question], chunks: list[Chunk], embedder: Embedder,
         }
         if q.role == "staff":
             # The same question asked by a customer must never see a staff chunk.
-            public_hits = index.search(qvec, "public", top_k)
+            public_hits = search(qi, "public", top_k)
             row["public_role_staff_chunks"] = sum(c.access == "staff" for c, _ in public_hits)
         out.append(row)
     return out
@@ -73,8 +95,9 @@ def results_table(rows: list[dict], cutoff: int = 5) -> str:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--model", required=True, help="embedding model name")
-    parser.add_argument("--api-key-env", required=True, help="env var holding the API key")
+    parser.add_argument("--retriever", choices=RETRIEVERS, default="dense")
+    parser.add_argument("--model", help="embedding model name (dense and hybrid)")
+    parser.add_argument("--api-key-env", help="env var holding the API key (dense and hybrid)")
     parser.add_argument("--base-url", default=None, help="OpenAI-compatible base URL (default: OpenAI)")
     parser.add_argument("--env-file", type=Path, default=PACKAGE_ROOT.parent / ".env")
     parser.add_argument("--chunking", default="fixed-80",
@@ -93,21 +116,29 @@ def main(argv: list[str] | None = None) -> None:
 
     chunks = make_chunks(load_corpus(args.raw_dir), args.chunking)
     questions = [q for q in load_benchmark(args.csv) if args.half in ("all", q.half)]
-    embedder = OpenAICompatibleEmbedder(args.model, args.api_key_env, args.base_url)
-    rows = evaluate(questions, chunks, embedder, args.top_k)
+    embedder = None
+    if args.retriever != "bm25":
+        if not (args.model and args.api_key_env):
+            parser.error("--model and --api-key-env are required for dense and hybrid")
+        embedder = OpenAICompatibleEmbedder(args.model, args.api_key_env, args.base_url)
+    rows = evaluate(questions, chunks, embedder, args.top_k, retriever=args.retriever)
 
     setup = "baseline" if args.chunking == "fixed-80" else args.chunking.replace("+", "-")
-    out = args.out or RESULTS_DIR / f"{setup}-dense-{args.model.replace('/', '_')}-{args.half}.json"
+    model_part = "" if args.retriever == "bm25" else "-" + args.model.replace("/", "_")
+    out = args.out or RESULTS_DIR / f"{setup}-{args.retriever}{model_part}-{args.half}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({
         "run": {"created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "model": args.model, "base_url": args.base_url,
+                "retriever": args.retriever,
+                "model": args.model if embedder else None,
+                "base_url": args.base_url if embedder else None,
                 "chunking": args.chunking, "chunks": len(chunks),
                 "half": args.half, "top_k": args.top_k, "right_if_holds": "at least half of a gold passage"},
         "questions": rows,
     }, indent=1, ensure_ascii=False), encoding="utf-8")
 
-    print(f"{len(chunks)} chunks, {len(questions)} questions, {embedder.calls} embedding API call(s)")
+    calls = embedder.calls if embedder else 0
+    print(f"{len(chunks)} chunks, {len(questions)} questions, {calls} embedding API call(s)")
     print(results_table(rows))
     leaks = sum(r.get("public_role_staff_chunks", 0) for r in rows)
     print(f"\nstaff chunks returned to the public role: {leaks}")

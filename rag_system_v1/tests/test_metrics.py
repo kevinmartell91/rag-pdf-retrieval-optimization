@@ -37,5 +37,5 @@ def test_compare_lists_only_questions_that_moved():
     from rag_v1.metrics import Scores, compare
     a = [Scores("q1", "one passage", "a?", 1, 0.2, 1, 1, 1), Scores("q2", "one passage", "b?", 1, 0.2, 0.5, 0.63, 1)]
     b = [Scores("q1", "one passage", "a?", 1, 0.2, 1, 1, 1), Scores("q2", "one passage", "b?", 1, 0.2, 1, 1, 1)]
-    out = compare(a, b, ("before", "after"))
-    assert "1 question(s) moved" in out and "q2   better" in out and "q1 " not in out.split("moved")[1]
+    out = compare([("before", a), ("after", b)])
+    assert "1 question(s) differ" in out and "q2   better" in out and "q1 " not in out.split("differ")[1]
