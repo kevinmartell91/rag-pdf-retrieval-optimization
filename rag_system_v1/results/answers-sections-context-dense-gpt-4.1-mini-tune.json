@@ -1,0 +1,1595 @@
+{
+ "run": {
+  "created": "2026-12-23T05:55:24+00:00",
+  "chat_model": "openai/gpt-4.1-mini",
+  "temperature": 0.0,
+  "base_url": "https://openrouter.ai/api/v1",
+  "embed_model": "openai/text-embedding-3-small",
+  "chunking": "sections+context",
+  "retriever": "dense",
+  "passages": 5,
+  "half": "tune",
+  "prompt_file": "prompts/grounded.txt",
+  "prompt_template": "You answer {who}'s questions about Pennant using the Pennant help center.\nUse ONLY the numbered passages below. After each sentence, cite the passage it comes from in brackets, like [2].\nIf the passages do not answer the question, reply exactly: \"I couldn't find that in the Pennant help center.\"\nNever use outside knowledge.\n\n{passages}\n",
+  "not_found_sentence": "I couldn't find that in the Pennant help center."
+ },
+ "answers": [
+  {
+   "qid": "q01",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I deleted a note by accident last week. Can I still get it back?",
+   "gold_docs": [
+    "trash-and-restore"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/trash-and-restore::4",
+     "doc": "trash-and-restore",
+     "title": "Trash and restoring deleted notes",
+     "section": "Notes deleted by someone else",
+     "access": "public",
+     "text": "You can see and restore notes that other members deleted, as long as you could edit them before they were deleted."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/trash-and-restore::1",
+     "doc": "trash-and-restore",
+     "title": "Trash and restoring deleted notes",
+     "section": "Restore a deleted note",
+     "access": "public",
+     "text": "Open Trash at the bottom of the sidebar, find the note, and choose Restore. It goes back to the folder it was in. If that folder was deleted too, the note is restored to the top level of the workspace."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/trash-and-restore::0",
+     "doc": "trash-and-restore",
+     "title": "Trash and restoring deleted notes",
+     "section": "Introduction",
+     "access": "public",
+     "text": "When you delete a note or a folder, it goes to the Trash first. It is not gone yet."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/trash-and-restore::2",
+     "doc": "trash-and-restore",
+     "title": "Trash and restoring deleted notes",
+     "section": "How long notes stay in the Trash",
+     "access": "public",
+     "text": "Notes stay in the Trash for 30 days on every plan. After 30 days they are deleted for good."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/version-history::3",
+     "doc": "version-history",
+     "title": "Version history",
+     "section": "Restore an earlier version",
+     "access": "public",
+     "text": "Open the note, choose ••• → Version history (or press Cmd+Shift+H), pick a version on the right, and choose Restore. Restoring does not delete anything: the current text is saved as a version first, so you can undo the restore."
+    }
+   ],
+   "answer": "Yes, you can still get it back if it has been less than 30 days since you deleted it. Deleted notes go to the Trash first and stay there for 30 days before being deleted for good [3][4]. You can open Trash at the bottom of the sidebar, find the note, and choose Restore to get it back [2].",
+   "latency_ms": 1968,
+   "usage": {
+    "prompt_tokens": 333,
+    "completion_tokens": 72
+   }
+  },
+  {
+   "qid": "q03",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I worked on a note on the plane and now there are two copies of it. Why?",
+   "gold_docs": [
+    "offline-mode"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/offline-mode::3",
+     "doc": "offline-mode",
+     "title": "Working offline",
+     "section": "When the same note was changed in two places",
+     "access": "public",
+     "text": "If you and someone else change the same note while one of you is offline, Pennant keeps both versions. Your version is saved as a second note called \"Note title (conflicted copy)\" next to the original. Compare the two, copy what you need into the original, and delete the copy."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/search-in-pennant::3",
+     "doc": "search-in-pennant",
+     "title": "Searching your notes",
+     "section": "Why a note does not appear",
+     "access": "public",
+     "text": "New notes can take up to a minute to appear in search. Notes in the Trash and notes shared with you as a guest from another workspace are not searched."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/offline-mode::1",
+     "doc": "offline-mode",
+     "title": "Working offline",
+     "section": "Which notes are available offline",
+     "access": "public",
+     "text": "The desktop app keeps the 500 notes you opened most recently on your computer. On a phone, open a note's menu and turn on Available offline for each note you want to keep. Attachments are kept offline only if you opened them before going offline."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::1",
+     "doc": "release-notes-2026-09",
+     "title": "What's new: September 2026",
+     "section": "More notes offline",
+     "access": "public",
+     "text": "The desktop app now keeps your 500 most recently opened notes available offline, up from 300."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/export-your-data::0",
+     "doc": "export-your-data",
+     "title": "Exporting your data",
+     "section": "Introduction",
+     "access": "public",
+     "text": "Your notes are yours. You can export one note at any time, and Admins can export a whole workspace."
+    }
+   ],
+   "answer": "If you and someone else change the same note while one of you is offline, Pennant keeps both versions. Your version is saved as a second note called \"Note title (conflicted copy)\" next to the original. You can compare the two, copy what you need into the original, and delete the copy [1].",
+   "latency_ms": 1557,
+   "usage": {
+    "prompt_tokens": 355,
+    "completion_tokens": 66
+   }
+  },
+  {
+   "qid": "q05",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "My new phone doesn't have the code app anymore and I can't log in.",
+   "gold_docs": [
+    "two-factor-authentication"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "title": "Two-factor authentication",
+     "section": "Lost or new phone",
+     "access": "public",
+     "text": "If you no longer have the phone with your authenticator app, sign in with your password and enter one of your backup codes instead of the six-digit code. Then set up 2FA again on the new phone. If you have no backup codes either, contact support. We need to confirm who you are before we turn off 2FA, which can take up to 3 business days."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/two-factor-authentication::1",
+     "doc": "two-factor-authentication",
+     "title": "Two-factor authentication",
+     "section": "Turn it on",
+     "access": "public",
+     "text": "Open Settings → Account → Security → Two-factor authentication. Scan the QR code with an authenticator app such as Google Authenticator, 1Password or Authy, and type the six-digit code it shows."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/two-factor-authentication::2",
+     "doc": "two-factor-authentication",
+     "title": "Two-factor authentication",
+     "section": "Backup codes",
+     "access": "public",
+     "text": "When you turn on 2FA, Pennant shows 10 backup codes. Each code works once. Save them somewhere safe, outside your phone. You can make a new set at any time; the old set then stops working."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::0",
+     "doc": "sign-in-and-passwords",
+     "title": "Signing in and resetting your password",
+     "section": "Introduction",
+     "access": "public",
+     "text": "You can sign in with your email and password, with Google, or with a sign-in link sent to your email."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::2",
+     "doc": "sign-in-and-passwords",
+     "title": "Signing in and resetting your password",
+     "section": "Too many attempts",
+     "access": "public",
+     "text": "After 5 wrong passwords in a row, sign-in for that account is paused for 15 minutes. You can still use the email sign-in link during this time."
+    }
+   ],
+   "answer": "If you no longer have the phone with your authenticator app, sign in with your password and enter one of your backup codes instead of the six-digit code. Then set up 2FA again on the new phone. If you have no backup codes either, contact support. They need to confirm who you are before turning off 2FA, which can take up to 3 business days [1].",
+   "latency_ms": 1449,
+   "usage": {
+    "prompt_tokens": 382,
+    "completion_tokens": 82
+   }
+  },
+  {
+   "qid": "q07",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "How big can an attachment be on the free plan?",
+   "gold_docs": [
+    "attachments-and-file-limits",
+    "plans-and-pricing"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::1",
+     "doc": "attachments-and-file-limits",
+     "title": "Attachments and file limits",
+     "section": "File size limits",
+     "access": "public",
+     "text": "On the Free plan each file can be up to 20 MB. On the Plus and Team plans each file can be up to 250 MB. A file that is too large is not uploaded, and you see a message with the limit for your plan."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::2",
+     "doc": "attachments-and-file-limits",
+     "title": "Attachments and file limits",
+     "section": "Storage",
+     "access": "public",
+     "text": "Attachments count towards your workspace's storage: 5 GB on Free, 100 GB on Plus and 1 TB on Team. See how much you use in Settings → Workspace → Storage."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/plans-and-pricing::1",
+     "doc": "plans-and-pricing",
+     "title": "Plans and pricing",
+     "section": "Free",
+     "access": "public",
+     "text": "For individuals and very small teams. Up to 3 members in a workspace, 5 GB of storage in total, files up to 20 MB each, and 7 days of version history. Guests and the API are not included."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/plans-and-pricing::2",
+     "doc": "plans-and-pricing",
+     "title": "Plans and pricing",
+     "section": "Plus",
+     "access": "public",
+     "text": "$6 per member per month when billed yearly, or $8 when billed monthly. 100 GB of storage, files up to 250 MB, 90 days of version history, up to 5 guests, and access to the API."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/plans-and-pricing::3",
+     "doc": "plans-and-pricing",
+     "title": "Plans and pricing",
+     "section": "Team",
+     "access": "public",
+     "text": "$12 per member per month when billed yearly, or $15 when billed monthly. 1 TB of storage, files up to 250 MB, unlimited version history, up to 50 guests, single sign-on (SSO), password-protected public links, and a choice of where your data is stored."
+    }
+   ],
+   "answer": "On the Free plan, each file can be up to 20 MB in size [1].",
+   "latency_ms": 834,
+   "usage": {
+    "prompt_tokens": 393,
+    "completion_tokens": 20
+   }
+  },
+  {
+   "qid": "q09",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "Which version of macOS do I need for the desktop app?",
+   "gold_docs": [
+    "desktop-and-mobile-apps"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::1",
+     "doc": "desktop-and-mobile-apps",
+     "title": "Desktop and phone apps",
+     "section": "System requirements",
+     "access": "public",
+     "text": "The desktop app needs macOS 13 or later, or Windows 10 (64-bit) or later. The phone apps need iOS 17 or later, iPadOS 17 or later, or Android 11 or later. In a browser, Pennant supports the latest two versions of Chrome, Edge, Firefox and Safari."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::2",
+     "doc": "desktop-and-mobile-apps",
+     "title": "Desktop and phone apps",
+     "section": "Updates",
+     "access": "public",
+     "text": "The desktop app updates itself in the background and asks you to restart when a new version is ready. Phone apps update through the App Store and Google Play."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::0",
+     "doc": "desktop-and-mobile-apps",
+     "title": "Desktop and phone apps",
+     "section": "Introduction",
+     "access": "public",
+     "text": "Pennant works in a browser and as an app for computers and phones. All of them show the same notes."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/offline-mode::0",
+     "doc": "offline-mode",
+     "title": "Working offline",
+     "section": "Introduction",
+     "access": "public",
+     "text": "The desktop and phone apps let you keep working without an internet connection. The web app needs a connection."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::1",
+     "doc": "release-notes-2026-09",
+     "title": "What's new: September 2026",
+     "section": "More notes offline",
+     "access": "public",
+     "text": "The desktop app now keeps your 500 most recently opened notes available offline, up from 300."
+    }
+   ],
+   "answer": "You need macOS 13 or later for the Pennant desktop app [1].",
+   "latency_ms": 891,
+   "usage": {
+    "prompt_tokens": 311,
+    "completion_tokens": 18
+   }
+  },
+  {
+   "qid": "q11",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "The link in the export email doesn't work anymore.",
+   "gold_docs": [
+    "export-your-data"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/export-your-data::3",
+     "doc": "export-your-data",
+     "title": "Exporting your data",
+     "section": "The download link",
+     "access": "public",
+     "text": "The download link in the email works for 7 days. After that, start a new export."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::1",
+     "doc": "release-notes-2026-10",
+     "title": "What's new: October 2026",
+     "section": "Export to HTML",
+     "access": "public",
+     "text": "You can now export a single note as HTML, next to Markdown and PDF."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/export-your-data::1",
+     "doc": "export-your-data",
+     "title": "Exporting your data",
+     "section": "Export one note",
+     "access": "public",
+     "text": "Open the note and choose ••• → Export. Pick Markdown, PDF or HTML. The file downloads to your computer, with attachments in a folder next to it for Markdown and HTML."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/public-links::4",
+     "doc": "public-links",
+     "title": "Publishing a note to the web",
+     "section": "Stop publishing",
+     "access": "public",
+     "text": "Choose Share → Publish to web → Unpublish. The link stops working at once. If you publish again later, the note gets a new link."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/export-your-data::2",
+     "doc": "export-your-data",
+     "title": "Exporting your data",
+     "section": "Export a whole workspace",
+     "access": "public",
+     "text": "The Owner and Admins can open Settings → Workspace → Export workspace. Pennant builds a ZIP file with every note as Markdown and every attachment, and emails a download link when it is ready. Large workspaces can take up to 24 hours."
+    }
+   ],
+   "answer": "The download link in the export email works for 7 days. After that, you need to start a new export to get a fresh download link [1].",
+   "latency_ms": 1026,
+   "usage": {
+    "prompt_tokens": 309,
+    "completion_tokens": 33
+   }
+  },
+  {
+   "qid": "q13",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "We're on Plus. How many API calls can we make per minute, and what should our code do when it goes over?",
+   "gold_docs": [
+    "api-errors",
+    "api-overview"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::1",
+     "doc": "release-notes-2026-11",
+     "title": "What's new: November 2026",
+     "section": "Higher API limits on Team",
+     "access": "public",
+     "text": "The API rate limit on the Team plan goes up from 120 to 300 requests per minute. The Plus limit stays at 60."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/api-overview::2",
+     "doc": "api-overview",
+     "title": "The Pennant API",
+     "section": "Rate limits",
+     "access": "public",
+     "text": "The API allows 60 requests per minute per workspace on the Plus plan and 300 requests per minute on the Team plan. Every response includes the headers X-RateLimit-Remaining and X-RateLimit-Reset."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/api-errors::3",
+     "doc": "api-errors",
+     "title": "API error codes",
+     "section": "429 Too Many Requests",
+     "access": "public",
+     "text": "You went over the rate limit for your plan. Wait the number of seconds given in the Retry-After header, then send the request again. Sending more requests while you are limited does not reset the wait."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/plans-and-pricing::2",
+     "doc": "plans-and-pricing",
+     "title": "Plans and pricing",
+     "section": "Plus",
+     "access": "public",
+     "text": "$6 per member per month when billed yearly, or $8 when billed monthly. 100 GB of storage, files up to 250 MB, 90 days of version history, up to 5 guests, and access to the API."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/api-errors::4",
+     "doc": "api-errors",
+     "title": "API error codes",
+     "section": "500 and 503",
+     "access": "public",
+     "text": "Something went wrong on our side. Try again after a short wait and check status.pennant.example."
+    }
+   ],
+   "answer": "On the Plus plan, you can make 60 API requests per minute per workspace [2]. If you go over this rate limit, you will receive a 429 Too Many Requests error. Your code should wait the number of seconds specified in the Retry-After header before sending the request again. Sending more requests while limited does not reset the wait time [3].",
+   "latency_ms": 1468,
+   "usage": {
+    "prompt_tokens": 353,
+    "completion_tokens": 74
+   }
+  },
+  {
+   "qid": "q15",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "We're downgrading from Team to Plus. Can we still restore a version of a note from six months ago?",
+   "gold_docs": [
+    "change-plan",
+    "plans-and-pricing",
+    "version-history"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/version-history::2",
+     "doc": "version-history",
+     "title": "Version history",
+     "section": "How far back you can go",
+     "access": "public",
+     "text": "The Free plan keeps 7 days of version history. The Plus plan keeps 90 days. The Team plan keeps every version for as long as the note exists."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/version-history::3",
+     "doc": "version-history",
+     "title": "Version history",
+     "section": "Restore an earlier version",
+     "access": "public",
+     "text": "Open the note, choose ••• → Version history (or press Cmd+Shift+H), pick a version on the right, and choose Restore. Restoring does not delete anything: the current text is saved as a version first, so you can undo the restore."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::2",
+     "doc": "release-notes-2026-09",
+     "title": "What's new: September 2026",
+     "section": "Version history on Plus",
+     "access": "public",
+     "text": "Plus workspaces now keep 90 days of version history, up from 30 days. Nothing changes on the Free and Team plans."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/trash-and-restore::4",
+     "doc": "trash-and-restore",
+     "title": "Trash and restoring deleted notes",
+     "section": "Notes deleted by someone else",
+     "access": "public",
+     "text": "You can see and restore notes that other members deleted, as long as you could edit them before they were deleted."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/change-plan::3",
+     "doc": "change-plan",
+     "title": "Upgrading and downgrading",
+     "section": "What happens to your content when you downgrade",
+     "access": "public",
+     "text": "Nothing is deleted. Version history older than the new plan allows is hidden, not removed: on the Free plan you see only the last 7 days. If you upgrade again within 12 months, the older history comes back. Guests lose access when the workspace moves to the Free plan, and files larger than the new file-size limit stay in place but cannot be replaced by new files of that size."
+    }
+   ],
+   "answer": "When downgrading from Team to Plus, version history older than the new plan allows is hidden but not removed. The Plus plan keeps 90 days of version history, so you will only see versions from the last 90 days. Versions from six months ago will be hidden while on the Plus plan but will come back if you upgrade again within 12 months [1][5].",
+   "latency_ms": 1666,
+   "usage": {
+    "prompt_tokens": 396,
+    "completion_tokens": 78
+   }
+  },
+  {
+   "qid": "q17",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "What happens to our workspace if we move to the Free plan?",
+   "gold_docs": [
+    "change-plan",
+    "guests"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/change-plan::2",
+     "doc": "change-plan",
+     "title": "Upgrading and downgrading",
+     "section": "Downgrading",
+     "access": "public",
+     "text": "A downgrade takes effect at the end of the current billing period, so you keep the features you paid for until then. To move a workspace to the Free plan, first remove members until there are no more than 3."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/plans-and-pricing::4",
+     "doc": "plans-and-pricing",
+     "title": "Plans and pricing",
+     "section": "Free trial",
+     "access": "public",
+     "text": "You can try the Team plan for 14 days without a card. When the trial ends, the workspace moves back to the Free plan unless you choose a paid plan."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/change-plan::3",
+     "doc": "change-plan",
+     "title": "Upgrading and downgrading",
+     "section": "What happens to your content when you downgrade",
+     "access": "public",
+     "text": "Nothing is deleted. Version history older than the new plan allows is hidden, not removed: on the Free plan you see only the last 7 days. If you upgrade again within 12 months, the older history comes back. Guests lose access when the workspace moves to the Free plan, and files larger than the new file-size limit stay in place but cannot be replaced by new files of that size."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/plans-and-pricing::1",
+     "doc": "plans-and-pricing",
+     "title": "Plans and pricing",
+     "section": "Free",
+     "access": "public",
+     "text": "For individuals and very small teams. Up to 3 members in a workspace, 5 GB of storage in total, files up to 20 MB each, and 7 days of version history. Guests and the API are not included."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/data-privacy::1",
+     "doc": "data-privacy",
+     "title": "Privacy and where your data is stored",
+     "section": "Where your data is stored",
+     "access": "public",
+     "text": "Workspaces on the Free and Plus plans are stored in the United States. On the Team plan you choose the European Union (Frankfurt) or the United States when you create the workspace. To move an existing Team workspace to the other region, contact support."
+    }
+   ],
+   "answer": "If you move your workspace to the Free plan, nothing is deleted. Version history older than 7 days will be hidden but not removed. Guests will lose access, and files larger than 20 MB cannot be replaced by new files of that size. The downgrade takes effect at the end of the current billing period, so you keep the features you paid for until then. Also, to move to the Free plan, you must have no more than 3 members in the workspace [1][3][4].",
+   "latency_ms": 1850,
+   "usage": {
+    "prompt_tokens": 423,
+    "completion_tokens": 103
+   }
+  },
+  {
+   "qid": "q19",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I want everyone on my team to have to type a code from their phone when they log in.",
+   "gold_docs": [
+    "two-factor-authentication"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/two-factor-authentication::4",
+     "doc": "two-factor-authentication",
+     "title": "Two-factor authentication",
+     "section": "Requiring 2FA for a team",
+     "access": "public",
+     "text": "On the Plus and Team plans, Admins can require every member to use 2FA from Settings → Security. Members without 2FA are asked to set it up the next time they sign in."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/two-factor-authentication::2",
+     "doc": "two-factor-authentication",
+     "title": "Two-factor authentication",
+     "section": "Backup codes",
+     "access": "public",
+     "text": "When you turn on 2FA, Pennant shows 10 backup codes. Each code works once. Save them somewhere safe, outside your phone. You can make a new set at any time; the old set then stops working."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/two-factor-authentication::0",
+     "doc": "two-factor-authentication",
+     "title": "Two-factor authentication",
+     "section": "Introduction",
+     "access": "public",
+     "text": "Two-factor authentication (2FA) asks for a code from your phone after your password, so a stolen password is not enough to get into your account."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/two-factor-authentication::1",
+     "doc": "two-factor-authentication",
+     "title": "Two-factor authentication",
+     "section": "Turn it on",
+     "access": "public",
+     "text": "Open Settings → Account → Security → Two-factor authentication. Scan the QR code with an authenticator app such as Google Authenticator, 1Password or Authy, and type the six-digit code it shows."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "title": "Two-factor authentication",
+     "section": "Lost or new phone",
+     "access": "public",
+     "text": "If you no longer have the phone with your authenticator app, sign in with your password and enter one of your backup codes instead of the six-digit code. Then set up 2FA again on the new phone. If you have no backup codes either, contact support. We need to confirm who you are before we turn off 2FA, which can take up to 3 business days."
+    }
+   ],
+   "answer": "You can require every member of your team to use two-factor authentication (2FA) by going to Settings → Security. This option is available on the Plus and Team plans. Members who do not have 2FA set up will be asked to do so the next time they sign in [1].",
+   "latency_ms": 1074,
+   "usage": {
+    "prompt_tokens": 400,
+    "completion_tokens": 61
+   }
+  },
+  {
+   "qid": "q21",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I forgot to cancel and my yearly plan renewed a month ago. Can I get a refund?",
+   "gold_docs": [
+    "refunds-and-cancellation"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::2",
+     "doc": "refunds-and-cancellation",
+     "title": "Refunds and cancelling a plan",
+     "section": "Yearly plans",
+     "access": "public",
+     "text": "If you cancel within 14 days of a yearly charge, you get a full refund of that charge. After 14 days, yearly payments are not refunded, but you keep the paid plan until the end of the year you paid for."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::1",
+     "doc": "refunds-and-cancellation",
+     "title": "Refunds and cancelling a plan",
+     "section": "Monthly plans",
+     "access": "public",
+     "text": "Monthly payments are not refunded. When you cancel, you keep access until the end of the current month."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::0",
+     "doc": "refunds-and-cancellation",
+     "title": "Refunds and cancelling a plan",
+     "section": "Introduction",
+     "access": "public",
+     "text": "You can cancel a paid plan at any time from Settings → Billing → Cancel plan. Your workspace keeps its paid features until the end of the period you have already paid for, and then moves to the Free plan."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::4",
+     "doc": "refunds-and-cancellation",
+     "title": "Refunds and cancelling a plan",
+     "section": "Duplicate charges",
+     "access": "public",
+     "text": "If you were charged twice for the same period, contact support with both invoice numbers and we will refund the extra charge."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::3",
+     "doc": "refunds-and-cancellation",
+     "title": "Refunds and cancelling a plan",
+     "section": "Removing members",
+     "access": "public",
+     "text": "When you remove members from a paid workspace in the middle of a billing period, we do not refund the unused time. The unused amount is added to your account as a credit and taken off your next invoice."
+    }
+   ],
+   "answer": "If you cancel within 14 days of a yearly charge, you get a full refund of that charge. After 14 days, yearly payments are not refunded, but you keep the paid plan until the end of the year you paid for [1]. Since your yearly plan renewed a month ago, it is past the 14-day refund window, so you would not be eligible for a refund.",
+   "latency_ms": 1822,
+   "usage": {
+    "prompt_tokens": 343,
+    "completion_tokens": 80
+   }
+  },
+  {
+   "qid": "q23",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "app keeps saying SYNC-413",
+   "gold_docs": [
+    "sync-troubleshooting"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::2",
+     "doc": "sync-troubleshooting",
+     "title": "Fixing sync problems",
+     "section": "Sync error codes",
+     "access": "public",
+     "text": "SYNC-401: you were signed out; sign in again. SYNC-409: the note was changed somewhere else at the same time; a conflicted copy was created. SYNC-413: an attachment is larger than your plan's file limit and was not uploaded. SYNC-503: Pennant's servers are busy; the app tries again by itself."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::1",
+     "doc": "sync-troubleshooting",
+     "title": "Fixing sync problems",
+     "section": "First steps",
+     "access": "public",
+     "text": "Check that you are online and that status.pennant.example shows no current incidents. Then close the app completely and open it again. Most sync delays clear within a few minutes."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::0",
+     "doc": "sync-troubleshooting",
+     "title": "Fixing sync problems",
+     "section": "Introduction",
+     "access": "public",
+     "text": "If your changes do not show up on your other devices, check the sync status at the bottom of the sidebar first."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::3",
+     "doc": "sync-troubleshooting",
+     "title": "Fixing sync problems",
+     "section": "Reset the local cache",
+     "access": "public",
+     "text": "If one device stays out of date, open Settings → Advanced → Reset local cache. The app deletes its local copy and downloads your notes again. Changes made offline that were not yet sent are lost, so connect to the internet first."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::3",
+     "doc": "performance-troubleshooting",
+     "title": "When Pennant is slow",
+     "section": "Clear the app's cache",
+     "access": "public",
+     "text": "On the desktop, Settings → Advanced → Reset local cache downloads your notes again and often fixes slowness after a big import. Make sure you are online first, so that no offline changes are lost."
+    }
+   ],
+   "answer": "SYNC-413 means an attachment is larger than your plan's file limit and was not uploaded [1].",
+   "latency_ms": 945,
+   "usage": {
+    "prompt_tokens": 372,
+    "completion_tokens": 22
+   }
+  },
+  {
+   "qid": "q25",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "how do i get a pdf of a note",
+   "gold_docs": [
+    "export-your-data"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/export-your-data::1",
+     "doc": "export-your-data",
+     "title": "Exporting your data",
+     "section": "Export one note",
+     "access": "public",
+     "text": "Open the note and choose ••• → Export. Pick Markdown, PDF or HTML. The file downloads to your computer, with attachments in a folder next to it for Markdown and HTML."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::3",
+     "doc": "attachments-and-file-limits",
+     "title": "Attachments and file limits",
+     "section": "Previews",
+     "access": "public",
+     "text": "Images, PDFs, audio and video files are shown in the note. Other files appear as a card that can be downloaded."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::1",
+     "doc": "release-notes-2026-10",
+     "title": "What's new: October 2026",
+     "section": "Export to HTML",
+     "access": "public",
+     "text": "You can now export a single note as HTML, next to Markdown and PDF."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/public-links::0",
+     "doc": "public-links",
+     "title": "Publishing a note to the web",
+     "section": "Introduction",
+     "access": "public",
+     "text": "You can publish a note as a web page that anyone with the link can read, without a Pennant account."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/public-links::1",
+     "doc": "public-links",
+     "title": "Publishing a note to the web",
+     "section": "Publish a note",
+     "access": "public",
+     "text": "Choose Share → Publish to web → Publish. Copy the link and send it to whoever you like. Readers see the current version of the note; changes you make appear on the web page within a minute."
+    }
+   ],
+   "answer": "To get a PDF of a note, open the note and choose ••• → Export. Then pick PDF as the format. The file will download to your computer [1].",
+   "latency_ms": 1043,
+   "usage": {
+    "prompt_tokens": 297,
+    "completion_tokens": 36
+   }
+  },
+  {
+   "qid": "q27",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "my coworker says the invite link I sent her has expired",
+   "gold_docs": [
+    "getting-started"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/guests::2",
+     "doc": "guests",
+     "title": "Working with guests",
+     "section": "Invite a guest",
+     "access": "public",
+     "text": "Open the note or folder, choose Share, and enter the person's email address. Choose Can edit, Can comment or Can view. The guest gets an email invitation and creates a free Pennant account if they do not have one."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/getting-started::4",
+     "doc": "getting-started",
+     "title": "Getting started with Pennant",
+     "section": "Invite your team",
+     "access": "public",
+     "text": "Open Settings → Members → Invite and enter your teammates' email addresses. Each person gets an email with a link that is valid for 7 days. On the Free plan a workspace can have up to 3 members."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/export-your-data::3",
+     "doc": "export-your-data",
+     "title": "Exporting your data",
+     "section": "The download link",
+     "access": "public",
+     "text": "The download link in the email works for 7 days. After that, start a new export."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::1",
+     "doc": "sign-in-and-passwords",
+     "title": "Signing in and resetting your password",
+     "section": "Forgot your password",
+     "access": "public",
+     "text": "On the sign-in page choose Forgot password and enter your email address. We send a reset link that works once and expires after 30 minutes. If it has expired, ask for a new one. The link is sent only to the email address on your account."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "doc": "release-notes-2026-11",
+     "title": "What's new: November 2026",
+     "section": "Password-protected links",
+     "access": "public",
+     "text": "Published notes on the Team plan can now have a password and an expiry date."
+    }
+   ],
+   "answer": "The invite link is valid for 7 days. After that, you need to send a new invite link [2].",
+   "latency_ms": 882,
+   "usage": {
+    "prompt_tokens": 338,
+    "completion_tokens": 25
+   }
+  },
+  {
+   "qid": "q29",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I moved an event in Google Calendar but the task in Pennant still has the old date",
+   "gold_docs": [
+    "integrations"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/integrations::2",
+     "doc": "integrations",
+     "title": "Integrations",
+     "section": "Google Calendar",
+     "access": "public",
+     "text": "Tasks with a due date can appear in a Google Calendar of their own. The sync goes one way: changes in Pennant show in the calendar, but moving an event in the calendar does not change the task."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::2",
+     "doc": "tasks-and-due-dates",
+     "title": "Tasks and due dates",
+     "section": "Due dates",
+     "access": "public",
+     "text": "Type a date after the task, such as \"Friday\" or \"June 12\", and Pennant turns it into a due date. You can also press Cmd+Shift+D. Overdue tasks are shown in red in My Tasks."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/mobile-app::3",
+     "doc": "mobile-app",
+     "title": "Using Pennant on your phone",
+     "section": "Widgets",
+     "access": "public",
+     "text": "Add the Pennant widget to your home screen to see today's tasks or to start a new note with one tap."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/getting-started::0",
+     "doc": "getting-started",
+     "title": "Getting started with Pennant",
+     "section": "Introduction",
+     "access": "public",
+     "text": "Pennant is a notes and tasks app for small teams. You write notes, turn any line into a task, and share notes with the people you work with. Pennant runs in the browser and as an app for desktop and phone."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/account-settings::3",
+     "doc": "account-settings",
+     "title": "Account settings",
+     "section": "Language and time zone",
+     "access": "public",
+     "text": "Pennant is available in English, German, French, Spanish and Japanese. The time zone sets when task reminders and the daily digest arrive; by default it follows your device."
+    }
+   ],
+   "answer": "The sync between Pennant and Google Calendar goes one way: changes in Pennant show in the calendar, but moving an event in the calendar does not change the task in Pennant [1].",
+   "latency_ms": 1074,
+   "usage": {
+    "prompt_tokens": 350,
+    "completion_tokens": 40
+   }
+  },
+  {
+   "qid": "q31",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "where are my old receipts",
+   "gold_docs": [
+    "billing-and-invoices"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/billing-and-invoices::2",
+     "doc": "billing-and-invoices",
+     "title": "Billing and invoices",
+     "section": "Invoices",
+     "access": "public",
+     "text": "An invoice is created on every charge and emailed to the billing contact. You can download past invoices as PDF files from Settings → Billing → Invoices. To add your company name or address to future invoices, edit the billing details on the same page."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::4",
+     "doc": "refunds-and-cancellation",
+     "title": "Refunds and cancelling a plan",
+     "section": "Duplicate charges",
+     "access": "public",
+     "text": "If you were charged twice for the same period, contact support with both invoice numbers and we will refund the extra charge."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::3",
+     "doc": "release-notes-2026-11",
+     "title": "What's new: November 2026",
+     "section": "Fixes",
+     "access": "public",
+     "text": "Fixed Android widgets not updating after the phone restarted. Fixed some invoices showing the wrong VAT rate for customers in Ireland."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/billing-and-invoices::3",
+     "doc": "billing-and-invoices",
+     "title": "Billing and invoices",
+     "section": "VAT and sales tax",
+     "access": "public",
+     "text": "Customers in the EU are charged VAT based on the billing address. If your company has a valid VAT ID, enter it under billing details and VAT is removed from future invoices (reverse charge). We cannot change invoices that were already issued."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::3",
+     "doc": "release-notes-2026-09",
+     "title": "What's new: September 2026",
+     "section": "Fixes",
+     "access": "public",
+     "text": "Fixed a problem where pasting a table from Excel lost the last column. Fixed reminders arriving an hour late after the change to summer time."
+    }
+   ],
+   "answer": "You can download past invoices as PDF files from Settings → Billing → Invoices [1].",
+   "latency_ms": 814,
+   "usage": {
+    "prompt_tokens": 321,
+    "completion_tokens": 19
+   }
+  },
+  {
+   "qid": "q33",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "api returns 429",
+   "gold_docs": [
+    "api-errors"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/api-errors::3",
+     "doc": "api-errors",
+     "title": "API error codes",
+     "section": "429 Too Many Requests",
+     "access": "public",
+     "text": "You went over the rate limit for your plan. Wait the number of seconds given in the Retry-After header, then send the request again. Sending more requests while you are limited does not reset the wait."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/api-errors::4",
+     "doc": "api-errors",
+     "title": "API error codes",
+     "section": "500 and 503",
+     "access": "public",
+     "text": "Something went wrong on our side. Try again after a short wait and check status.pennant.example."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/api-errors::1",
+     "doc": "api-errors",
+     "title": "API error codes",
+     "section": "Errors in your request",
+     "access": "public",
+     "text": "400 Bad Request: the body is not valid JSON or a required field is missing. 401 Unauthorized: the API key is missing, wrong or deleted. 403 Forbidden: the key is valid but read-only, or it cannot open that folder. 404 Not Found: the note or task does not exist or was deleted."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/api-errors::2",
+     "doc": "api-errors",
+     "title": "API error codes",
+     "section": "409 Conflict",
+     "access": "public",
+     "text": "The note was changed after you read it. Send the version number you read in the If-Match header; if you get 409, read the note again and repeat your change on the new version."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/api-errors::0",
+     "doc": "api-errors",
+     "title": "API error codes",
+     "section": "Introduction",
+     "access": "public",
+     "text": "When a request fails, the API answers with an HTTP status code and a JSON body with an error field that explains the problem."
+    }
+   ],
+   "answer": "A 429 Too Many Requests error means you went over the rate limit for your plan. You should wait the number of seconds given in the Retry-After header, then send the request again. Sending more requests while you are limited does not reset the wait [1].",
+   "latency_ms": 1089,
+   "usage": {
+    "prompt_tokens": 339,
+    "completion_tokens": 55
+   }
+  },
+  {
+   "qid": "q35",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I want my meeting template to put today's date in by itself",
+   "gold_docs": [
+    "templates"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/templates::4",
+     "doc": "templates",
+     "title": "Templates",
+     "section": "Fill-in fields",
+     "access": "public",
+     "text": "Put a field name in double curly brackets, such as {{date}} or {{project}}, and Pennant asks for the value when someone creates a note from the template. {{date}} is filled in with today's date automatically."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/templates::1",
+     "doc": "templates",
+     "title": "Templates",
+     "section": "Built-in templates",
+     "access": "public",
+     "text": "Choose New note → From template to see Pennant's built-in templates, grouped by meetings, projects, planning and personal."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/templates::0",
+     "doc": "templates",
+     "title": "Templates",
+     "section": "Introduction",
+     "access": "public",
+     "text": "A template is a note you copy to start a new one: a meeting agenda, a project brief, a weekly plan."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/templates::2",
+     "doc": "templates",
+     "title": "Templates",
+     "section": "Make your own template",
+     "access": "public",
+     "text": "Open any note and choose ••• → Save as template. The template keeps the text, headings, checkboxes and tables, but not comments or the version history."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::2",
+     "doc": "tasks-and-due-dates",
+     "title": "Tasks and due dates",
+     "section": "Due dates",
+     "access": "public",
+     "text": "Type a date after the task, such as \"Friday\" or \"June 12\", and Pennant turns it into a due date. You can also press Cmd+Shift+D. Overdue tasks are shown in red in My Tasks."
+    }
+   ],
+   "answer": "You can put a field name like {{date}} in your template, and Pennant will fill it in with today's date automatically when someone creates a note from the template [1].",
+   "latency_ms": 1148,
+   "usage": {
+    "prompt_tokens": 315,
+    "completion_tokens": 37
+   }
+  },
+  {
+   "qid": "q37",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "What would Team cost for 8 of us paying yearly, and can we pay by bank transfer?",
+   "gold_docs": [
+    "billing-and-invoices",
+    "plans-and-pricing"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/billing-and-invoices::1",
+     "doc": "billing-and-invoices",
+     "title": "Billing and invoices",
+     "section": "Payment methods",
+     "access": "public",
+     "text": "We accept Visa, Mastercard and American Express cards. Team workspaces with 10 or more members that pay yearly can also pay by bank transfer against an invoice."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/plans-and-pricing::3",
+     "doc": "plans-and-pricing",
+     "title": "Plans and pricing",
+     "section": "Team",
+     "access": "public",
+     "text": "$12 per member per month when billed yearly, or $15 when billed monthly. 1 TB of storage, files up to 250 MB, unlimited version history, up to 50 guests, single sign-on (SSO), password-protected public links, and a choice of where your data is stored."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/plans-and-pricing::0",
+     "doc": "plans-and-pricing",
+     "title": "Plans and pricing",
+     "section": "Introduction",
+     "access": "public",
+     "text": "Pennant has three plans: Free, Plus and Team. Prices are per member per month. You pay less when you pay for a year at once."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/plans-and-pricing::2",
+     "doc": "plans-and-pricing",
+     "title": "Plans and pricing",
+     "section": "Plus",
+     "access": "public",
+     "text": "$6 per member per month when billed yearly, or $8 when billed monthly. 100 GB of storage, files up to 250 MB, 90 days of version history, up to 5 guests, and access to the API."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/plans-and-pricing::1",
+     "doc": "plans-and-pricing",
+     "title": "Plans and pricing",
+     "section": "Free",
+     "access": "public",
+     "text": "For individuals and very small teams. Up to 3 members in a workspace, 5 GB of storage in total, files up to 20 MB each, and 7 days of version history. Guests and the API are not included."
+    }
+   ],
+   "answer": "The Team plan costs $12 per member per month when billed yearly [2]. For 8 members paying yearly, the cost would be 8 x $12 per month.\n\nHowever, bank transfer payment is only available for team workspaces with 10 or more members that pay yearly [1]. Since you have 8 members, you would not be able to pay by bank transfer.",
+   "latency_ms": 1682,
+   "usage": {
+    "prompt_tokens": 370,
+    "completion_tokens": 78
+   }
+  },
+  {
+   "qid": "q39",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "My phone was stolen. How do I sign it out and keep my account safe?",
+   "gold_docs": [
+    "sign-in-and-passwords",
+    "two-factor-authentication"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::3",
+     "doc": "sign-in-and-passwords",
+     "title": "Signing in and resetting your password",
+     "section": "Signed out unexpectedly",
+     "access": "public",
+     "text": "Pennant signs you out of all devices when you change your password or when an Admin resets your session. If you are signed out on every device without doing either, change your password and turn on two-factor authentication."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "title": "Two-factor authentication",
+     "section": "Lost or new phone",
+     "access": "public",
+     "text": "If you no longer have the phone with your authenticator app, sign in with your password and enter one of your backup codes instead of the six-digit code. Then set up 2FA again on the new phone. If you have no backup codes either, contact support. We need to confirm who you are before we turn off 2FA, which can take up to 3 business days."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::2",
+     "doc": "sign-in-and-passwords",
+     "title": "Signing in and resetting your password",
+     "section": "Too many attempts",
+     "access": "public",
+     "text": "After 5 wrong passwords in a row, sign-in for that account is paused for 15 minutes. You can still use the email sign-in link during this time."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/mobile-app::2",
+     "doc": "mobile-app",
+     "title": "Using Pennant on your phone",
+     "section": "Lock the app",
+     "access": "public",
+     "text": "Turn on Settings → Privacy → Require Face ID (on Android: Require fingerprint) so that the app asks for it every time it opens."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/two-factor-authentication::1",
+     "doc": "two-factor-authentication",
+     "title": "Two-factor authentication",
+     "section": "Turn it on",
+     "access": "public",
+     "text": "Open Settings → Account → Security → Two-factor authentication. Scan the QR code with an authenticator app such as Google Authenticator, 1Password or Authy, and type the six-digit code it shows."
+    }
+   ],
+   "answer": "If your phone was stolen, you should change your password to sign out of all devices, as Pennant signs you out of all devices when you change your password [1]. Then, turn on two-factor authentication to keep your account safe [1]. If you no longer have the phone with your authenticator app, sign in with your password and enter one of your backup codes instead of the six-digit code, then set up 2FA again on the new phone [2]. If you have no backup codes, contact support to confirm your identity before they turn off 2FA, which can take up to 3 business days [2].",
+   "latency_ms": 2166,
+   "usage": {
+    "prompt_tokens": 390,
+    "completion_tokens": 130
+   }
+  },
+  {
+   "qid": "q41",
+   "half": "tune",
+   "type": "not found",
+   "role": "public",
+   "question": "Can I change the font in the editor?",
+   "gold_docs": [],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/editor-basics::0",
+     "doc": "editor-basics",
+     "title": "Writing in the editor",
+     "section": "Introduction",
+     "access": "public",
+     "text": "The Pennant editor formats as you type. You can use the toolbar, Markdown shortcuts, or the slash menu."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/editor-basics::2",
+     "doc": "editor-basics",
+     "title": "Writing in the editor",
+     "section": "The slash menu",
+     "access": "public",
+     "text": "Type / anywhere in a note to open a menu of blocks: tables, images, files, dividers, callouts, embeds and a table of contents. Keep typing to filter the list, then press Enter."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/editor-basics::1",
+     "doc": "editor-basics",
+     "title": "Writing in the editor",
+     "section": "Markdown shortcuts",
+     "access": "public",
+     "text": "Start a line with # for a large heading, ## or ### for smaller headings, - or * for a bullet list, 1. for a numbered list, and [] for a checkbox. Wrap text in ** for bold and in backticks for code. Three backticks start a code block."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/comments-and-mentions::1",
+     "doc": "comments-and-mentions",
+     "title": "Comments and mentions",
+     "section": "Add a comment",
+     "access": "public",
+     "text": "Select some text and choose Comment, or press Cmd+Option+M. Comments appear in the margin next to the text. Anyone with Can comment or Can edit access can comment."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/account-settings::4",
+     "doc": "account-settings",
+     "title": "Account settings",
+     "section": "Appearance",
+     "access": "public",
+     "text": "Choose a light theme, a dark theme, or follow your system setting."
+    }
+   ],
+   "answer": "I couldn't find that in the Pennant help center.",
+   "latency_ms": 675,
+   "usage": {
+    "prompt_tokens": 319,
+    "completion_tokens": 12
+   }
+  },
+  {
+   "qid": "q43",
+   "half": "tune",
+   "type": "not found",
+   "role": "public",
+   "question": "How many notes can one workspace hold?",
+   "gold_docs": [],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/workspace-settings::3",
+     "doc": "workspace-settings",
+     "title": "Workspace settings",
+     "section": "Leave a workspace",
+     "access": "public",
+     "text": "Choose Settings → Workspace → Leave workspace. Your notes stay in the workspace. The Owner cannot leave until they transfer ownership."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/sharing-and-permissions::0",
+     "doc": "sharing-and-permissions",
+     "title": "Sharing and permissions",
+     "section": "Introduction",
+     "access": "public",
+     "text": "Everyone in a workspace has a role, and each note or folder can have its own access settings."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/export-your-data::0",
+     "doc": "export-your-data",
+     "title": "Exporting your data",
+     "section": "Introduction",
+     "access": "public",
+     "text": "Your notes are yours. You can export one note at any time, and Admins can export a whole workspace."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::2",
+     "doc": "attachments-and-file-limits",
+     "title": "Attachments and file limits",
+     "section": "Storage",
+     "access": "public",
+     "text": "Attachments count towards your workspace's storage: 5 GB on Free, 100 GB on Plus and 1 TB on Team. See how much you use in Settings → Workspace → Storage."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/export-your-data::2",
+     "doc": "export-your-data",
+     "title": "Exporting your data",
+     "section": "Export a whole workspace",
+     "access": "public",
+     "text": "The Owner and Admins can open Settings → Workspace → Export workspace. Pennant builds a ZIP file with every note as Markdown and every attachment, and emails a download link when it is ready. Large workspaces can take up to 24 hours."
+    }
+   ],
+   "answer": "I couldn't find that in the Pennant help center.",
+   "latency_ms": 834,
+   "usage": {
+    "prompt_tokens": 297,
+    "completion_tokens": 12
+   }
+  },
+  {
+   "qid": "q45",
+   "half": "tune",
+   "type": "not found",
+   "role": "public",
+   "question": "What's the phone number for customer support?",
+   "gold_docs": [],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "title": "Two-factor authentication",
+     "section": "Lost or new phone",
+     "access": "public",
+     "text": "If you no longer have the phone with your authenticator app, sign in with your password and enter one of your backup codes instead of the six-digit code. Then set up 2FA again on the new phone. If you have no backup codes either, contact support. We need to confirm who you are before we turn off 2FA, which can take up to 3 business days."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::4",
+     "doc": "refunds-and-cancellation",
+     "title": "Refunds and cancelling a plan",
+     "section": "Duplicate charges",
+     "access": "public",
+     "text": "If you were charged twice for the same period, contact support with both invoice numbers and we will refund the extra charge."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/two-factor-authentication::2",
+     "doc": "two-factor-authentication",
+     "title": "Two-factor authentication",
+     "section": "Backup codes",
+     "access": "public",
+     "text": "When you turn on 2FA, Pennant shows 10 backup codes. Each code works once. Save them somewhere safe, outside your phone. You can make a new set at any time; the old set then stops working."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::2",
+     "doc": "sign-in-and-passwords",
+     "title": "Signing in and resetting your password",
+     "section": "Too many attempts",
+     "access": "public",
+     "text": "After 5 wrong passwords in a row, sign-in for that account is paused for 15 minutes. You can still use the email sign-in link during this time."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/security-overview::4",
+     "doc": "security-overview",
+     "title": "Security at Pennant",
+     "section": "Reporting a security problem",
+     "access": "public",
+     "text": "Email security@pennant.example. We reply within two business days and do not take legal action against people who report problems in good faith."
+    }
+   ],
+   "answer": "I couldn't find that in the Pennant help center.",
+   "latency_ms": 896,
+   "usage": {
+    "prompt_tokens": 365,
+    "completion_tokens": 12
+   }
+  },
+  {
+   "qid": "q47",
+   "half": "tune",
+   "type": "staff only",
+   "role": "staff",
+   "question": "Team customer says we were down a lot last month. what credit do they get?",
+   "gold_docs": [
+    "staff-outage-credits"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/staff-outage-credits::1",
+     "doc": "staff-outage-credits",
+     "title": "Staff only: outage credits",
+     "section": "Team plan uptime promise",
+     "access": "staff",
+     "text": "The Team plan promises 99.9% uptime each month. If uptime in a month was below 99.9%, Team workspaces get a credit of 10% of that month's charge. Below 99.0%, the credit is 25%."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/staff-outage-credits::2",
+     "doc": "staff-outage-credits",
+     "title": "Staff only: outage credits",
+     "section": "How to give a credit",
+     "access": "staff",
+     "text": "Customers must ask within 30 days of the end of the month. Add the credit in the billing admin with the incident number. Free and Plus workspaces get no credit."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/staff-outage-credits::0",
+     "doc": "staff-outage-credits",
+     "title": "Staff only: outage credits",
+     "section": "Introduction",
+     "access": "staff",
+     "text": "How support gives credits after an outage. Do not promise credits before a lead confirms the outage on the incident channel."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/staff-refund-exceptions::3",
+     "doc": "staff-refund-exceptions",
+     "title": "Staff only: refund exceptions",
+     "section": "Monthly plans",
+     "access": "staff",
+     "text": "Never refund a monthly plan more than one month back, whatever the reason."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/staff-refund-exceptions::1",
+     "doc": "staff-refund-exceptions",
+     "title": "Staff only: refund exceptions",
+     "section": "When an agent may refund outside the policy",
+     "access": "staff",
+     "text": "An agent may refund a yearly charge after the 14-day window, up to $200, in three cases: the customer was charged during a Pennant outage that lasted more than 4 hours; the customer forgot to cancel and has not opened the workspace since the renewal; or the customer was charged twice."
+    }
+   ],
+   "answer": "The Team plan promises 99.9% uptime each month. If uptime in a month was below 99.9%, Team workspaces get a credit of 10% of that month's charge. If uptime was below 99.0%, the credit is 25% [1].",
+   "latency_ms": 1202,
+   "usage": {
+    "prompt_tokens": 356,
+    "completion_tokens": 59
+   }
+  },
+  {
+   "qid": "q49",
+   "half": "tune",
+   "type": "staff only",
+   "role": "staff",
+   "question": "Customer's yearly plan renewed 3 weeks ago, they forgot to cancel and haven't opened Pennant since. Can we refund?",
+   "gold_docs": [
+    "refunds-and-cancellation",
+    "staff-refund-exceptions"
+   ],
+   "passages": [
+    {
+     "n": 1,
+     "chunk_id": "pennant-help-center/staff-refund-exceptions::1",
+     "doc": "staff-refund-exceptions",
+     "title": "Staff only: refund exceptions",
+     "section": "When an agent may refund outside the policy",
+     "access": "staff",
+     "text": "An agent may refund a yearly charge after the 14-day window, up to $200, in three cases: the customer was charged during a Pennant outage that lasted more than 4 hours; the customer forgot to cancel and has not opened the workspace since the renewal; or the customer was charged twice."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::2",
+     "doc": "refunds-and-cancellation",
+     "title": "Refunds and cancelling a plan",
+     "section": "Yearly plans",
+     "access": "public",
+     "text": "If you cancel within 14 days of a yearly charge, you get a full refund of that charge. After 14 days, yearly payments are not refunded, but you keep the paid plan until the end of the year you paid for."
+    },
+    {
+     "n": 3,
+     "chunk_id": "pennant-help-center/staff-refund-exceptions::3",
+     "doc": "staff-refund-exceptions",
+     "title": "Staff only: refund exceptions",
+     "section": "Monthly plans",
+     "access": "staff",
+     "text": "Never refund a monthly plan more than one month back, whatever the reason."
+    },
+    {
+     "n": 4,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::1",
+     "doc": "refunds-and-cancellation",
+     "title": "Refunds and cancelling a plan",
+     "section": "Monthly plans",
+     "access": "public",
+     "text": "Monthly payments are not refunded. When you cancel, you keep access until the end of the current month."
+    },
+    {
+     "n": 5,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::3",
+     "doc": "refunds-and-cancellation",
+     "title": "Refunds and cancelling a plan",
+     "section": "Removing members",
+     "access": "public",
+     "text": "When you remove members from a paid workspace in the middle of a billing period, we do not refund the unused time. The unused amount is added to your account as a credit and taken off your next invoice."
+    }
+   ],
+   "answer": "Yes, you can refund the yearly charge after the 14-day window if the customer forgot to cancel and has not opened the workspace since the renewal, up to $200 [1].",
+   "latency_ms": 1595,
+   "usage": {
+    "prompt_tokens": 365,
+    "completion_tokens": 38
+   }
+  }
+ ]
+}

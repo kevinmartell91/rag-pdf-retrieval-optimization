@@ -30,6 +30,8 @@ class Chunk:
     text: str
     start_word: int
     context: str = ""  # line put in front of the text before embedding
+    title: str = ""  # document title (section chunks only)
+    heading: str | None = None  # section heading; None for the intro
 
     @property
     def embed_text(self) -> str:
@@ -79,6 +81,8 @@ def section_chunks(docs: list[Document], with_context: bool = False) -> list[Chu
                 text=s.text,
                 start_word=start,
                 context=context_line(s.title, s.heading) if with_context else "",
+                title=s.title,
+                heading=s.heading,
             ))
             start += len(s.text.split())
     return chunks
