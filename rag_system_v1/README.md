@@ -158,3 +158,24 @@ The times exclude embedding the question, which is one API call either way.
 - **Better:** q01 and q13 now rank the right chunk first, and q37 is perfect.
 - **Worse:** for q15, the "change plan" section drops out of the top 5. For q31 ("old receipts"), "Restore a deleted note" outranks the Invoices section. The scores are low throughout (below 0.07), so this small reranker is unsure on these customer phrasings.
 - **Verdict:** no gain on the tune half, at about 200× the search time. Dense without the reranker stays the setup to beat.
+
+## Step 9: grounded answers
+
+Each tune question is answered with the best setup so far: section chunks with the context line, dense search, top 5. The 5 chunks are numbered, each with its document title and section, and put into the grounded prompt in [`prompts/grounded.txt`](prompts/grounded.txt). The prompt tells the model to:
+
+- use only the numbered passages;
+- cite one after each sentence, like [2];
+- reply exactly "I couldn't find that in the Pennant help center." when the passages don't answer.
+
+Customers' questions are introduced as coming from "Pennant customers". Staff-only questions come from "Pennant support agents".
+
+```bash
+uv run rag-answer --chat-model openai/gpt-4.1-mini     # OpenRouter, temperature 0, tune half
+```
+
+Each answer is saved with the exact passages it was given, plus its token usage and latency: [`results/answers-sections-context-dense-gpt-4.1-mini-tune.json`](results/).
+
+Tune half, 25 answers, about 10k tokens in all:
+
+- **Not-found questions:** 3 of 3 got exactly the not-found sentence (q41, q43, q45).
+- **Questions that do have an answer:** none got the not-found sentence, and every one cites at least one passage.
