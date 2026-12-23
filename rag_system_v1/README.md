@@ -134,3 +134,27 @@ Tune half, 22 questions with gold passages:
 | Hybrid (RRF) | 0.955 | 0.245 | 0.842 | 0.804 |
 
 Hybrid search doesn't help on this corpus. Of the 11 questions where hybrid and dense differ, hybrid wins 2 (q27 moves to rank 1, and q17), mixes on q01, and loses 8. The questions are written in customer words, such as "receipts" for invoices and "on the plane" for offline. Short questions also lean on words like "why", "my" and "how", which are rare in a help center and so score high. BM25 misses those, and fusion pulls weak keyword hits into the dense top 5. Dense stays the setup to beat.
+
+## Step 8: reranker
+
+The reranker is a local cross-encoder, [`BAAI/bge-reranker-base`](https://huggingface.co/BAAI/bge-reranker-base), running on the GPU (an RTX 4060 laptop GPU, fp32). It is added to the best setup so far: dense search with sections and the context line. For each question it scores the question against each of the dense top 20 chunks, the same text that was embedded, and keeps the 5 highest. With only 5 kept, MRR looks at those 5.
+
+```bash
+uv sync --extra rerank      # torch + sentence-transformers (large)
+uv run rag-baseline --chunking sections+context --rerank BAAI/bge-reranker-base \
+  --model openai/text-embedding-3-small --api-key-env OPENROUTER_API_KEY --base-url https://openrouter.ai/api/v1
+```
+
+Tune half, 22 questions with gold passages:
+
+| Setup | Recall@5 | Precision@5 | MRR | nDCG@5 | Median time per search |
+|---|---:|---:|---:|---:|---:|
+| Dense | **1.000** | **0.282** | 0.932 | **0.912** | 0.7 ms |
+| Dense + reranker | 0.977 | 0.273 | 0.932 | 0.900 | 147 ms (0.7 search + 147 rerank) |
+
+The times exclude embedding the question, which is one API call either way.
+
+- **All 22 questions had every gold passage in the dense top 20,** so the reranker always had what it needed. Dense already had every gold passage in its top 5, so the reranker could only reorder.
+- **Better:** q01 and q13 now rank the right chunk first, and q37 is perfect.
+- **Worse:** for q15, the "change plan" section drops out of the top 5. For q31 ("old receipts"), "Restore a deleted note" outranks the Invoices section. The scores are low throughout (below 0.07), so this small reranker is unsure on these customer phrasings.
+- **Verdict:** no gain on the tune half, at about 200× the search time. Dense without the reranker stays the setup to beat.

@@ -1,0 +1,1695 @@
+{
+ "run": {
+  "created": "2026-12-23T03:30:39+00:00",
+  "retriever": "dense",
+  "reranker": {
+   "model": "BAAI/bge-reranker-base",
+   "device": "cuda",
+   "keep": 5
+  },
+  "model": "openai/text-embedding-3-small",
+  "base_url": "https://openrouter.ai/api/v1",
+  "chunking": "sections+context",
+  "chunks": 216,
+  "half": "tune",
+  "top_k": 20,
+  "right_if_holds": "at least half of a gold passage"
+ },
+ "questions": [
+  {
+   "qid": "q01",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I deleted a note by accident last week. Can I still get it back?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "trash-and-restore",
+     "passage": "Notes stay in the Trash for 30 days on every plan."
+    },
+    {
+     "need": 1,
+     "doc": "trash-and-restore",
+     "passage": "Open Trash at the bottom of the sidebar, find the note, and choose Restore."
+    }
+   ],
+   "golds_in_top5": 2,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/trash-and-restore::1",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.4845,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/delete-account::2",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.3296,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/trash-and-restore::0",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.2779,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/trash-and-restore::4",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.1631,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/trash-and-restore::2",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0872,
+     "golds_held": [
+      0
+     ]
+    }
+   ],
+   "timing": {
+    "search_ms": 1.491,
+    "rerank_ms": 151.907
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q03",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I worked on a note on the plane and now there are two copies of it. Why?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "offline-mode",
+     "passage": "If you and someone else change the same note while one of you is offline, Pennant keeps both versions. Your version is saved as a second note called \"Note title (conflicted copy)\" next to the original."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/offline-mode::3",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0169,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/version-history::0",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0115,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/version-history::3",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0088,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::2",
+     "doc": "keyboard-shortcuts",
+     "access": "public",
+     "score": 0.0042,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/sharing-and-permissions::2",
+     "doc": "sharing-and-permissions",
+     "access": "public",
+     "score": 0.0018,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 1.123,
+    "rerank_ms": 158.701
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q05",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "My new phone doesn't have the code app anymore and I can't log in.",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "two-factor-authentication",
+     "passage": "If you no longer have the phone with your authenticator app, sign in with your password and enter one of your backup codes instead of the six-digit code."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.8669,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/two-factor-authentication::1",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.1937,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/two-factor-authentication::0",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.046,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::2",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0301,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/mobile-app::2",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.022,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.464,
+    "rerank_ms": 169.301
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q07",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "How big can an attachment be on the free plan?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "attachments-and-file-limits",
+     "passage": "On the Free plan each file can be up to 20 MB."
+    },
+    {
+     "need": 1,
+     "doc": "plans-and-pricing",
+     "passage": "Up to 3 members in a workspace, 5 GB of storage in total, files up to 20 MB each, and 7 days of version history."
+    }
+   ],
+   "golds_in_top5": 2,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::1",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.9954,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::2",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.8379,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/plans-and-pricing::1",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0269,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/change-plan::3",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.0179,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/plans-and-pricing::2",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0054,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.551,
+    "rerank_ms": 168.704
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q09",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "Which version of macOS do I need for the desktop app?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "desktop-and-mobile-apps",
+     "passage": "The desktop app needs macOS 13 or later, or Windows 10 (64-bit) or later."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::1",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.9986,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::2",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.1346,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::0",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0125,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::3",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0119,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/mobile-app::0",
+     "doc": "mobile-app",
+     "access": "public",
+     "score": 0.0111,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.402,
+    "rerank_ms": 131.363
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q11",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "The link in the export email doesn't work anymore.",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "export-your-data",
+     "passage": "The download link in the email works for 7 days. After that, start a new export."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/export-your-data::3",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.2623,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/public-links::3",
+     "doc": "public-links",
+     "access": "public",
+     "score": 0.0496,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::1",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0199,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/export-your-data::2",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.0161,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/account-settings::1",
+     "doc": "account-settings",
+     "access": "public",
+     "score": 0.0147,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.361,
+    "rerank_ms": 126.366
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q13",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "We're on Plus. How many API calls can we make per minute, and what should our code do when it goes over?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "api-overview",
+     "passage": "The API allows 60 requests per minute per workspace on the Plus plan and 300 requests per minute on the Team plan."
+    },
+    {
+     "need": 2,
+     "doc": "api-errors",
+     "passage": "Wait the number of seconds given in the Retry-After header, then send the request again."
+    }
+   ],
+   "golds_in_top5": 2,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/api-overview::2",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.9955,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::1",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.9506,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/api-errors::3",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0193,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/api-overview::0",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.0085,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/plans-and-pricing::2",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0085,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.863,
+    "rerank_ms": 167.043
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q15",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "We're downgrading from Team to Plus. Can we still restore a version of a note from six months ago?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "change-plan",
+     "passage": "Version history older than the new plan allows is hidden, not removed"
+    },
+    {
+     "need": 2,
+     "doc": "version-history",
+     "passage": "The Plus plan keeps 90 days."
+    },
+    {
+     "need": 2,
+     "doc": "plans-and-pricing",
+     "passage": "100 GB of storage, files up to 250 MB, 90 days of version history, up to 5 guests, and access to the API."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 2,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/version-history::3",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0688,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/version-history::2",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0346,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::2",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.0127,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/trash-and-restore::4",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.008,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/version-history::0",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.008,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.39,
+    "rerank_ms": 194.188
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q17",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "What happens to our workspace if we move to the Free plan?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "change-plan",
+     "passage": "To move a workspace to the Free plan, first remove members until there are no more than 3."
+    },
+    {
+     "need": 2,
+     "doc": "change-plan",
+     "passage": "Guests lose access when the workspace moves to the Free plan"
+    },
+    {
+     "need": 2,
+     "doc": "guests",
+     "passage": "The Free plan does not include guests."
+    }
+   ],
+   "golds_in_top5": 2,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/change-plan::3",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.9981,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::0",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.9977,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/change-plan::2",
+     "doc": "change-plan",
+     "access": "public",
+     "score": 0.9976,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/plans-and-pricing::4",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.9952,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/data-privacy::1",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.9608,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.382,
+    "rerank_ms": 165.073
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q19",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I want everyone on my team to have to type a code from their phone when they log in.",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "two-factor-authentication",
+     "passage": "On the Plus and Team plans, Admins can require every member to use 2FA from Settings → Security."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/two-factor-authentication::4",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0429,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/two-factor-authentication::0",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.022,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/two-factor-authentication::1",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0056,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0018,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0015,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.366,
+    "rerank_ms": 155.08
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q21",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I forgot to cancel and my yearly plan renewed a month ago. Can I get a refund?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "refunds-and-cancellation",
+     "passage": "After 14 days, yearly payments are not refunded, but you keep the paid plan until the end of the year you paid for."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::2",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.9828,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::1",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.9577,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::0",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.6393,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::3",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.5565,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::4",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.5299,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.424,
+    "rerank_ms": 174.482
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q23",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "app keeps saying SYNC-413",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "sync-troubleshooting",
+     "passage": "SYNC-413: an attachment is larger than your plan's file limit and was not uploaded."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::2",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.8028,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::1",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0189,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::3",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0118,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::0",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.0011,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/performance-troubleshooting::3",
+     "doc": "performance-troubleshooting",
+     "access": "public",
+     "score": 0.0007,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.817,
+    "rerank_ms": 146.697
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q25",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "how do i get a pdf of a note",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "export-your-data",
+     "passage": "Open the note and choose ••• → Export. Pick Markdown, PDF or HTML."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/export-your-data::1",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.8855,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/release-notes-2026-10::1",
+     "doc": "release-notes-2026-10",
+     "access": "public",
+     "score": 0.7154,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/public-links::1",
+     "doc": "public-links",
+     "access": "public",
+     "score": 0.1832,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/attachments-and-file-limits::3",
+     "doc": "attachments-and-file-limits",
+     "access": "public",
+     "score": 0.1353,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/search-in-pennant::0",
+     "doc": "search-in-pennant",
+     "access": "public",
+     "score": 0.1288,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.375,
+    "rerank_ms": 116.981
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q27",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "my coworker says the invite link I sent her has expired",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "getting-started",
+     "passage": "Each person gets an email with a link that is valid for 7 days."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 2,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::1",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.0235,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/getting-started::4",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.0132,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/public-links::3",
+     "doc": "public-links",
+     "access": "public",
+     "score": 0.0038,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/workspace-settings::1",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.0033,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "doc": "release-notes-2026-11",
+     "access": "public",
+     "score": 0.0014,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.815,
+    "rerank_ms": 149.385
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q29",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I moved an event in Google Calendar but the task in Pennant still has the old date",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "integrations",
+     "passage": "The sync goes one way: changes in Pennant show in the calendar, but moving an event in the calendar does not change the task."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/integrations::2",
+     "doc": "integrations",
+     "access": "public",
+     "score": 0.9932,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::2",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.8255,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/getting-started::0",
+     "doc": "getting-started",
+     "access": "public",
+     "score": 0.2665,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/templates::4",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.2023,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/sync-troubleshooting::1",
+     "doc": "sync-troubleshooting",
+     "access": "public",
+     "score": 0.1481,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.744,
+    "rerank_ms": 137.453
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q31",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "where are my old receipts",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "billing-and-invoices",
+     "passage": "You can download past invoices as PDF files from Settings → Billing → Invoices."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 2,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/trash-and-restore::1",
+     "doc": "trash-and-restore",
+     "access": "public",
+     "score": 0.0322,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/billing-and-invoices::2",
+     "doc": "billing-and-invoices",
+     "access": "public",
+     "score": 0.0067,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/version-history::3",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0035,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/offline-mode::1",
+     "doc": "offline-mode",
+     "access": "public",
+     "score": 0.0029,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/search-in-pennant::3",
+     "doc": "search-in-pennant",
+     "access": "public",
+     "score": 0.0026,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.425,
+    "rerank_ms": 137.307
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q33",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "api returns 429",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "api-errors",
+     "passage": "You went over the rate limit for your plan. Wait the number of seconds given in the Retry-After header, then send the request again."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/api-errors::3",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.6354,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/api-overview::3",
+     "doc": "api-overview",
+     "access": "public",
+     "score": 0.016,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/api-errors::2",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0011,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/api-errors::4",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0007,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/api-errors::1",
+     "doc": "api-errors",
+     "access": "public",
+     "score": 0.0006,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.967,
+    "rerank_ms": 139.903
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q35",
+   "half": "tune",
+   "type": "one passage",
+   "role": "public",
+   "question": "I want my meeting template to put today's date in by itself",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "templates",
+     "passage": "{{date}} is filled in with today's date automatically."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/templates::4",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.9118,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/templates::0",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.0507,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::3",
+     "doc": "keyboard-shortcuts",
+     "access": "public",
+     "score": 0.0043,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/templates::1",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.0016,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/tasks-and-due-dates::1",
+     "doc": "tasks-and-due-dates",
+     "access": "public",
+     "score": 0.0009,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.858,
+    "rerank_ms": 114.737
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q37",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "What would Team cost for 8 of us paying yearly, and can we pay by bank transfer?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "plans-and-pricing",
+     "passage": "$12 per member per month when billed yearly, or $15 when billed monthly."
+    },
+    {
+     "need": 2,
+     "doc": "billing-and-invoices",
+     "passage": "Team workspaces with 10 or more members that pay yearly can also pay by bank transfer against an invoice."
+    }
+   ],
+   "golds_in_top5": 2,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/billing-and-invoices::1",
+     "doc": "billing-and-invoices",
+     "access": "public",
+     "score": 0.8072,
+     "golds_held": [
+      1
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/plans-and-pricing::3",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.272,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/plans-and-pricing::2",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0101,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/plans-and-pricing::0",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0034,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/billing-and-invoices::0",
+     "doc": "billing-and-invoices",
+     "access": "public",
+     "score": 0.0026,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.879,
+    "rerank_ms": 132.895
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q39",
+   "half": "tune",
+   "type": "two passages",
+   "role": "public",
+   "question": "My phone was stolen. How do I sign it out and keep my account safe?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "sign-in-and-passwords",
+     "passage": "Pennant signs you out of all devices when you change your password or when an Admin resets your session."
+    },
+    {
+     "need": 2,
+     "doc": "two-factor-authentication",
+     "passage": "Scan the QR code with an authenticator app such as Google Authenticator, 1Password or Authy, and type the six-digit code it shows."
+    }
+   ],
+   "golds_in_top5": 2,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::3",
+     "doc": "sign-in-and-passwords",
+     "access": "public",
+     "score": 0.5546,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.3072,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/two-factor-authentication::0",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.2132,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/delete-account::2",
+     "doc": "delete-account",
+     "access": "public",
+     "score": 0.149,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/two-factor-authentication::1",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.1212,
+     "golds_held": [
+      1
+     ]
+    }
+   ],
+   "timing": {
+    "search_ms": 0.374,
+    "rerank_ms": 155.393
+   },
+   "all_golds_in_top20_before_rerank": true
+  },
+  {
+   "qid": "q41",
+   "half": "tune",
+   "type": "not found",
+   "role": "public",
+   "question": "Can I change the font in the editor?",
+   "golds": [],
+   "golds_in_top5": 0,
+   "first_right_rank": null,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/templates::4",
+     "doc": "templates",
+     "access": "public",
+     "score": 0.0116,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/editor-basics::2",
+     "doc": "editor-basics",
+     "access": "public",
+     "score": 0.0064,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/editor-basics::1",
+     "doc": "editor-basics",
+     "access": "public",
+     "score": 0.0063,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/editor-basics::0",
+     "doc": "editor-basics",
+     "access": "public",
+     "score": 0.0048,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/version-history::1",
+     "doc": "version-history",
+     "access": "public",
+     "score": 0.0036,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.838,
+    "rerank_ms": 129.128
+   },
+   "all_golds_in_top20_before_rerank": false
+  },
+  {
+   "qid": "q43",
+   "half": "tune",
+   "type": "not found",
+   "role": "public",
+   "question": "How many notes can one workspace hold?",
+   "golds": [],
+   "golds_in_top5": 0,
+   "first_right_rank": null,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::0",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.9959,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/export-your-data::0",
+     "doc": "export-your-data",
+     "access": "public",
+     "score": 0.7019,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::1",
+     "doc": "release-notes-2026-09",
+     "access": "public",
+     "score": 0.1734,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/members-and-seats::4",
+     "doc": "members-and-seats",
+     "access": "public",
+     "score": 0.1444,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/workspace-settings::2",
+     "doc": "workspace-settings",
+     "access": "public",
+     "score": 0.1111,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.86,
+    "rerank_ms": 116.573
+   },
+   "all_golds_in_top20_before_rerank": false
+  },
+  {
+   "qid": "q45",
+   "half": "tune",
+   "type": "not found",
+   "role": "public",
+   "question": "What's the phone number for customer support?",
+   "golds": [],
+   "golds_in_top5": 0,
+   "first_right_rank": null,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/two-factor-authentication::3",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0114,
+     "golds_held": []
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::4",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0023,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/data-privacy::4",
+     "doc": "data-privacy",
+     "access": "public",
+     "score": 0.001,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/desktop-and-mobile-apps::1",
+     "doc": "desktop-and-mobile-apps",
+     "access": "public",
+     "score": 0.0008,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/two-factor-authentication::2",
+     "doc": "two-factor-authentication",
+     "access": "public",
+     "score": 0.0007,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.875,
+    "rerank_ms": 146.07
+   },
+   "all_golds_in_top20_before_rerank": false
+  },
+  {
+   "qid": "q47",
+   "half": "tune",
+   "type": "staff only",
+   "role": "staff",
+   "question": "Team customer says we were down a lot last month. what credit do they get?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "staff-outage-credits",
+     "passage": "If uptime in a month was below 99.9%, Team workspaces get a credit of 10% of that month's charge. Below 99.0%, the credit is 25%."
+    }
+   ],
+   "golds_in_top5": 1,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/staff-outage-credits::1",
+     "doc": "staff-outage-credits",
+     "access": "staff",
+     "score": 0.2754,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/staff-outage-credits::2",
+     "doc": "staff-outage-credits",
+     "access": "staff",
+     "score": 0.0183,
+     "golds_held": []
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/staff-outage-credits::0",
+     "doc": "staff-outage-credits",
+     "access": "staff",
+     "score": 0.0032,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/plans-and-pricing::3",
+     "doc": "plans-and-pricing",
+     "access": "public",
+     "score": 0.0011,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::3",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0004,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 1.289,
+    "rerank_ms": 143.988
+   },
+   "all_golds_in_top20_before_rerank": true,
+   "public_role_staff_chunks": 0
+  },
+  {
+   "qid": "q49",
+   "half": "tune",
+   "type": "staff only",
+   "role": "staff",
+   "question": "Customer's yearly plan renewed 3 weeks ago, they forgot to cancel and haven't opened Pennant since. Can we refund?",
+   "golds": [
+    {
+     "need": 1,
+     "doc": "refunds-and-cancellation",
+     "passage": "After 14 days, yearly payments are not refunded, but you keep the paid plan until the end of the year you paid for."
+    },
+    {
+     "need": 2,
+     "doc": "staff-refund-exceptions",
+     "passage": "An agent may refund a yearly charge after the 14-day window, up to $200, in three cases"
+    },
+    {
+     "need": 2,
+     "doc": "staff-refund-exceptions",
+     "passage": "the customer forgot to cancel and has not opened the workspace since the renewal"
+    }
+   ],
+   "golds_in_top5": 3,
+   "first_right_rank": 1,
+   "results": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/staff-refund-exceptions::1",
+     "doc": "staff-refund-exceptions",
+     "access": "staff",
+     "score": 0.9974,
+     "golds_held": [
+      1,
+      2
+     ]
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::2",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.2594,
+     "golds_held": [
+      0
+     ]
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::1",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.081,
+     "golds_held": []
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::4",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0752,
+     "golds_held": []
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/refunds-and-cancellation::0",
+     "doc": "refunds-and-cancellation",
+     "access": "public",
+     "score": 0.0469,
+     "golds_held": []
+    }
+   ],
+   "timing": {
+    "search_ms": 0.229,
+    "rerank_ms": 157.14
+   },
+   "all_golds_in_top20_before_rerank": true,
+   "public_role_staff_chunks": 0
+  }
+ ]
+}
