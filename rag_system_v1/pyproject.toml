@@ -11,6 +11,13 @@ dependencies = [
     "pyyaml>=6.0",
 ]
 
+[project.optional-dependencies]
+# Local cross-encoder reranker (step 8). Large install: torch with CUDA.
+rerank = [
+    "sentence-transformers>=3.0",
+    "torch==2.8.0",
+]
+
 [project.scripts]
 rag-ingest = "rag_v1.ingest:main"
 rag-tokens = "rag_v1.token_estimate:main"

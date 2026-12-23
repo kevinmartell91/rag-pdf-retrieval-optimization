@@ -148,7 +148,10 @@ def compare(runs: list[tuple[str, list[Scores]]]) -> str:
 
 
 def run_name(run: dict) -> str:
-    return f"{run['run']['chunking']} {run['run'].get('retriever', 'dense')}"
+    name = f"{run['run']['chunking']} {run['run'].get('retriever', 'dense')}"
+    if rr := run["run"].get("reranker"):
+        name += f" + {rr['model'].split('/')[-1]}"
+    return name
 
 
 def compare_main(argv: list[str] | None = None) -> None:
