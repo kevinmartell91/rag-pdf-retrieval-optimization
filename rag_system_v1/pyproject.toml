@@ -26,6 +26,7 @@ rag-baseline = "rag_v1.baseline:main"
 rag-metrics = "rag_v1.metrics:main"
 rag-compare = "rag_v1.metrics:compare_main"
 rag-answer = "rag_v1.answer:main"
+rag-report = "rag_v1.report:main"
 
 [dependency-groups]
 dev = [

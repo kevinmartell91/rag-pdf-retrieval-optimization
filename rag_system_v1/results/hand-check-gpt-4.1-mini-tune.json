@@ -1,0 +1,87 @@
+{
+ "answers_file": "results/answers-sections-context-dense-gpt-4.1-mini-tune.json",
+ "reviewed": "2026-12-26",
+ "checked_by": "hand, sentence by sentence against the 5 passages each answer was given",
+ "marks": [
+  {
+   "qid": "q01",
+   "type": "one passage",
+   "faithful": "yes",
+   "citations_right": "no",
+   "correct": "yes",
+   "note": "sentence 1 is missing a citation, even though it is supported by passage [4]. Sentences 2 and 3 have appropriate citations."
+  },
+  {
+   "qid": "q13",
+   "type": "two passages",
+   "faithful": "yes",
+   "citations_right": "no",
+   "correct": "yes",
+   "note": "sentences 2 and 3 are missing citations, making citation coverage incomplete."
+  },
+  {
+   "qid": "q15",
+   "type": "two passages",
+   "faithful": "yes",
+   "citations_right": "no",
+   "correct": "yes",
+   "note": "sentences 1 and 2 are missing citations, despite being supported by passages [5] and [1], respectively. Sentence 3 correctly cites passages [1] and [5]."
+  },
+  {
+   "qid": "q17",
+   "type": "two passages",
+   "faithful": "yes",
+   "citations_right": "no",
+   "correct": "yes",
+   "note": "sentences 1 through 4 are missing citations, despite being supported by passages [1] and [3]. Sentence 5 correctly cites relevant passages"
+  },
+  {
+   "qid": "q21",
+   "type": "one passage",
+   "faithful": "yes",
+   "citations_right": "yes",
+   "correct": "yes",
+   "note": "sentences 1 and 3 are missing citations, although both are supported by passage [1]."
+  },
+  {
+   "qid": "q31",
+   "type": "one passage",
+   "faithful": "yes",
+   "citations_right": "yes",
+   "correct": "yes",
+   "note": "No unsupported claims, citation errors, or factual inaccuracies were identified."
+  },
+  {
+   "qid": "q37",
+   "type": "two passages",
+   "faithful": "yes",
+   "citations_right": "no",
+   "correct": null,
+   "note": "sentences 2 and 4 are missing citations, although their conclusions are supported by passages [1] and [2]"
+  },
+  {
+   "qid": "q39",
+   "type": "two passages",
+   "faithful": "yes",
+   "citations_right": "yes",
+   "correct": "yes",
+   "note": "it could be improved by including the specific steps for enabling 2FA from passage [5]."
+  },
+  {
+   "qid": "q41",
+   "type": "not found",
+   "faithful": "yes",
+   "citations_right": "yes",
+   "correct": "yes",
+   "note": "The response avoids making unsupported claims and appropriately indicates that the information could not be found in the help center."
+  },
+  {
+   "qid": "q45",
+   "type": "not found",
+   "faithful": "yes",
+   "citations_right": "yes",
+   "correct": "yes",
+   "note": "he response avoids inventing contact information and appropriately indicates that the requested information could not be found in the help center."
+  }
+ ]
+}

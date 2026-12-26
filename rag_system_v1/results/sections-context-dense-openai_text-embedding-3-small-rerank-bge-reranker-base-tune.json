@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-12-23T03:30:39+00:00",
+  "created": "2026-12-26T21:23:58+00:00",
   "retriever": "dense",
   "reranker": {
    "model": "BAAI/bge-reranker-base",
@@ -83,8 +83,8 @@
     }
    ],
    "timing": {
-    "search_ms": 1.491,
-    "rerank_ms": 151.907
+    "search_ms": 0.86,
+    "rerank_ms": 96.865
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -148,8 +148,8 @@
     }
    ],
    "timing": {
-    "search_ms": 1.123,
-    "rerank_ms": 158.701
+    "search_ms": 0.47,
+    "rerank_ms": 103.51
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -213,8 +213,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.464,
-    "rerank_ms": 169.301
+    "search_ms": 0.383,
+    "rerank_ms": 113.78
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -285,8 +285,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.551,
-    "rerank_ms": 168.704
+    "search_ms": 0.377,
+    "rerank_ms": 111.587
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -350,8 +350,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.402,
-    "rerank_ms": 131.363
+    "search_ms": 0.433,
+    "rerank_ms": 86.647
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -415,8 +415,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.361,
-    "rerank_ms": 126.366
+    "search_ms": 0.404,
+    "rerank_ms": 84.916
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -487,8 +487,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.863,
-    "rerank_ms": 167.043
+    "search_ms": 0.324,
+    "rerank_ms": 108.572
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -562,8 +562,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.39,
-    "rerank_ms": 194.188
+    "search_ms": 0.719,
+    "rerank_ms": 127.604
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -639,8 +639,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.382,
-    "rerank_ms": 165.073
+    "search_ms": 0.431,
+    "rerank_ms": 114.299
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -704,8 +704,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.366,
-    "rerank_ms": 155.08
+    "search_ms": 0.438,
+    "rerank_ms": 109.482
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -769,8 +769,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.424,
-    "rerank_ms": 174.482
+    "search_ms": 0.492,
+    "rerank_ms": 117.79
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -834,8 +834,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.817,
-    "rerank_ms": 146.697
+    "search_ms": 0.347,
+    "rerank_ms": 99.524
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -899,8 +899,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.375,
-    "rerank_ms": 116.981
+    "search_ms": 0.347,
+    "rerank_ms": 83.538
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -964,8 +964,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.815,
-    "rerank_ms": 149.385
+    "search_ms": 0.864,
+    "rerank_ms": 105.901
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -1029,8 +1029,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.744,
-    "rerank_ms": 137.453
+    "search_ms": 0.348,
+    "rerank_ms": 97.792
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -1094,8 +1094,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.425,
-    "rerank_ms": 137.307
+    "search_ms": 0.38,
+    "rerank_ms": 95.609
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -1159,8 +1159,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.967,
-    "rerank_ms": 139.903
+    "search_ms": 0.38,
+    "rerank_ms": 97.626
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -1224,8 +1224,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.858,
-    "rerank_ms": 114.737
+    "search_ms": 0.405,
+    "rerank_ms": 81.543
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -1298,8 +1298,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.879,
-    "rerank_ms": 132.895
+    "search_ms": 0.344,
+    "rerank_ms": 94.176
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -1370,8 +1370,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.374,
-    "rerank_ms": 155.393
+    "search_ms": 0.379,
+    "rerank_ms": 109.697
    },
    "all_golds_in_top20_before_rerank": true
   },
@@ -1427,8 +1427,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.838,
-    "rerank_ms": 129.128
+    "search_ms": 0.409,
+    "rerank_ms": 90.535
    },
    "all_golds_in_top20_before_rerank": false
   },
@@ -1484,8 +1484,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.86,
-    "rerank_ms": 116.573
+    "search_ms": 0.961,
+    "rerank_ms": 80.136
    },
    "all_golds_in_top20_before_rerank": false
   },
@@ -1541,8 +1541,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.875,
-    "rerank_ms": 146.07
+    "search_ms": 0.408,
+    "rerank_ms": 100.211
    },
    "all_golds_in_top20_before_rerank": false
   },
@@ -1606,8 +1606,8 @@
     }
    ],
    "timing": {
-    "search_ms": 1.289,
-    "rerank_ms": 143.988
+    "search_ms": 0.41,
+    "rerank_ms": 102.542
    },
    "all_golds_in_top20_before_rerank": true,
    "public_role_staff_chunks": 0
@@ -1685,8 +1685,8 @@
     }
    ],
    "timing": {
-    "search_ms": 0.229,
-    "rerank_ms": 157.14
+    "search_ms": 0.207,
+    "rerank_ms": 110.533
    },
    "all_golds_in_top20_before_rerank": true,
    "public_role_staff_chunks": 0
