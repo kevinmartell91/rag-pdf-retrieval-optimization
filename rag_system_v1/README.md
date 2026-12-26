@@ -179,3 +179,37 @@ Tune half, 25 answers, about 10k tokens in all:
 
 - **Not-found questions:** 3 of 3 got exactly the not-found sentence (q41, q43, q45).
 - **Questions that do have an answer:** none got the not-found sentence, and every one cites at least one passage.
+
+## Step 10: hand check
+
+Ten tune answers were read sentence by sentence against the five passages each was given: the five two-passage questions, three one-passage questions and two not-found questions. Each answer was marked yes or no for faithful, citations right and correct. The marks and notes are in [`results/hand-check-gpt-4.1-mini-tune.json`](results/hand-check-gpt-4.1-mini-tune.json).
+
+| | Yes | No | Not marked |
+|---|---:|---:|---:|
+| Faithful | 10 | 0 | 0 |
+| Citations right | 5 | 5 | 0 |
+| Correct | 9 | 0 | 1 (q37) |
+
+No answer added anything from outside the passages. Every citation problem is the same one: supported sentences left without a citation, often with a single combined citation at the end (q01, q13, q15, q17, q37).
+
+## Step 11: report card
+
+```bash
+uv run rag-report        # writes results/report-card.md
+```
+
+Every setup tried, scored on the tune half, with the decision. The final setup is run once on the held-out half and added as the last row:
+
+| Setup | Decision | Half | Recall@5 | Precision@5 | MRR | nDCG@5 | Median time per search |
+|---|---|---|---:|---:|---:|---:|---:|
+| Fixed 80-word chunks, dense | dropped | tune (22) | 0.955 | 0.255 | 0.879 | 0.851 | 0.05 ms |
+| Section chunks, dense | kept | tune (22) | 0.977 | 0.264 | 0.909 | 0.881 | 0.07 ms |
+| Sections + context line, dense | **kept: final** | tune (22) | **1.000** | **0.282** | **0.932** | **0.912** | 0.07 ms |
+| Sections + context line, BM25 | dropped | tune (22) | 0.864 | 0.218 | 0.732 | 0.698 | 0.30 ms |
+| Sections + context line, hybrid (RRF) | dropped | tune (22) | 0.955 | 0.245 | 0.842 | 0.804 | 0.30 ms |
+| Sections + context line, dense + bge-reranker-base | dropped | tune (22) | 0.977 | 0.273 | 0.932 | 0.900 | 100.6 ms |
+| **Final setup on the held-out half** | final | held-out (21) | 0.976 | 0.238 | 0.914 | 0.880 | 0.08 ms |
+
+Times are the median per search after the question has been embedded, plus reranking where there is one. On the held-out half the final setup scores a little below tune (nDCG@5 0.880 vs 0.912), the usual cost of having made every choice on tune. No staff chunk reached the public role.
+
+The final configuration is in [`config/final.yaml`](config/final.yaml): chunking, embedding model, search, reranker, access filter, answer model and grounded prompt.

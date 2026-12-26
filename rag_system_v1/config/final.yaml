@@ -1,0 +1,56 @@
+# Final configuration of the Pennant help-center RAG pipeline (rag_system_v1).
+# Chosen on the tune half of the benchmark (steps 4-8), then scored once on
+# the held-out half (step 11). See results/report-card.md.
+
+documents:
+  source: data/raw/pennant-help-center   # 47 markdown articles: 43 public, 4 staff
+  chunking: sections+context
+  # One chunk per section, cut at the "## " headings; the intro before the
+  # first heading is its own section. 216 chunks of 5-70 words.
+  context_line: "Document: <title>. Section: <heading>."   # "Introduction" for the intro
+  # The context line is put in front of each chunk before embedding only;
+  # the chunk text stays the section body.
+
+embedding:
+  model: openai/text-embedding-3-small
+  provider: OpenRouter (https://openrouter.ai/api/v1)
+  api_key_env: OPENROUTER_API_KEY
+
+search:
+  kind: dense            # cosine similarity over the chunk embeddings
+  top_k: 5               # passages given to the answer model
+  tried_and_dropped:
+    - bm25               # tune nDCG@5 0.698
+    - hybrid             # dense top 20 + BM25 top 20, reciprocal rank fusion (k=60): 0.804
+
+reranker:
+  model: none
+  tried_and_dropped: BAAI/bge-reranker-base on the dense top 20, keep 5
+  # tune nDCG@5 0.900 vs 0.912 without it, at ~100-150 ms more per search
+
+access_filter:
+  # Applied inside the search, before ranking: a reader only ever sees the
+  # chunks their role allows, and an unknown role gets nothing.
+  roles:
+    public: [public]
+    staff: [public, staff]
+  unknown_role: []
+
+answer:
+  model: openai/gpt-4.1-mini
+  provider: OpenRouter (https://openrouter.ai/api/v1)
+  api_key_env: OPENROUTER_API_KEY
+  temperature: 0
+  passages: 5            # numbered [1]-[5], each with its document title and section
+  who:
+    public: Pennant customers
+    staff: Pennant support agents
+  not_found_sentence: "I couldn't find that in the Pennant help center."
+  prompt_file: prompts/grounded.txt
+  prompt: |
+    You answer {who}'s questions about Pennant using the Pennant help center.
+    Use ONLY the numbered passages below. After each sentence, cite the passage it comes from in brackets, like [2].
+    If the passages do not answer the question, reply exactly: "I couldn't find that in the Pennant help center."
+    Never use outside knowledge.
+
+    {passages}

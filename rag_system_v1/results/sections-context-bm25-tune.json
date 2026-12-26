@@ -1,7 +1,8 @@
 {
  "run": {
-  "created": "2026-12-21T06:51:00+00:00",
+  "created": "2026-12-26T21:24:00+00:00",
   "retriever": "bm25",
+  "reranker": null,
   "model": null,
   "base_url": null,
   "chunking": "sections+context",
@@ -194,7 +195,10 @@
      "score": 5.4595,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 1.065
+   }
   },
   {
    "qid": "q03",
@@ -374,7 +378,10 @@
      "score": 6.2821,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.388
+   }
   },
   {
    "qid": "q05",
@@ -554,7 +561,10 @@
      "score": 5.8838,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.339
+   }
   },
   {
    "qid": "q07",
@@ -739,7 +749,10 @@
      "score": 5.5119,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.264
+   }
   },
   {
    "qid": "q09",
@@ -919,7 +932,10 @@
      "score": 5.284,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.246
+   }
   },
   {
    "qid": "q11",
@@ -1099,7 +1115,10 @@
      "score": 4.0581,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.238
+   }
   },
   {
    "qid": "q13",
@@ -1286,7 +1305,10 @@
      "score": 8.042,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.362
+   }
   },
   {
    "qid": "q15",
@@ -1480,7 +1502,10 @@
       2
      ]
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.322
+   }
   },
   {
    "qid": "q17",
@@ -1674,7 +1699,10 @@
      "score": 5.7117,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.3
+   }
   },
   {
    "qid": "q19",
@@ -1854,7 +1882,10 @@
      "score": 7.3127,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.362
+   }
   },
   {
    "qid": "q21",
@@ -2034,7 +2065,10 @@
      "score": 5.1666,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.307
+   }
   },
   {
    "qid": "q23",
@@ -2214,7 +2248,10 @@
      "score": 2.46,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.109
+   }
   },
   {
    "qid": "q25",
@@ -2394,7 +2431,10 @@
      "score": 4.0802,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.206
+   }
   },
   {
    "qid": "q27",
@@ -2574,7 +2614,10 @@
      "score": 3.423,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.211
+   }
   },
   {
    "qid": "q29",
@@ -2754,7 +2797,10 @@
      "score": 5.402,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.317
+   }
   },
   {
    "qid": "q31",
@@ -2932,7 +2978,10 @@
      "score": 2.0181,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.137
+   }
   },
   {
    "qid": "q33",
@@ -3072,7 +3121,10 @@
      "score": 2.3773,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.088
+   }
   },
   {
    "qid": "q35",
@@ -3252,7 +3304,10 @@
      "score": 5.2727,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.256
+   }
   },
   {
    "qid": "q37",
@@ -3441,7 +3496,10 @@
      "score": 5.7834,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.311
+   }
   },
   {
    "qid": "q39",
@@ -3626,7 +3684,10 @@
      "score": 5.2437,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.268
+   }
   },
   {
    "qid": "q41",
@@ -3798,7 +3859,10 @@
      "score": 2.9301,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.409
+   }
   },
   {
    "qid": "q43",
@@ -3970,7 +4034,10 @@
      "score": 4.2245,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.214
+   }
   },
   {
    "qid": "q45",
@@ -4142,7 +4209,10 @@
      "score": 4.8275,
      "golds_held": []
     }
-   ]
+   ],
+   "timing": {
+    "search_ms": 0.235
+   }
   },
   {
    "qid": "q47",
@@ -4323,6 +4393,9 @@
      "golds_held": []
     }
    ],
+   "timing": {
+    "search_ms": 0.97
+   },
    "public_role_staff_chunks": 0
   },
   {
@@ -4517,6 +4590,9 @@
      "golds_held": []
     }
    ],
+   "timing": {
+    "search_ms": 0.371
+   },
    "public_role_staff_chunks": 0
   }
  ]

@@ -30,6 +30,8 @@ The roadmap below is being built in [`rag_system_v1/`](rag_system_v1/) on a 47-a
 - [x] Step 7: BM25 and hybrid search (RRF), access filter before ranking in every retriever; dense stays best on tune
 - [x] Step 8: local cross-encoder reranker (bge-reranker-base, GPU) on the dense top 20, keep 5; no gain on tune, +147 ms per search
 - [x] Step 9: grounded answers: top 5 passages, cite-or-say-not-found prompt, `gpt-4.1-mini` at temperature 0 (tune: 3/3 not-found exact)
+- [x] Step 10: hand check of 10 answers: faithful 10/10, citations right 5/10, correct 9/10 (1 not marked)
+- [x] Step 11: [report card](rag_system_v1/results/report-card.md) and [final configuration](rag_system_v1/config/final.yaml); held-out nDCG@5 0.880 (tune 0.912)
 
 ## Roadmap
 
