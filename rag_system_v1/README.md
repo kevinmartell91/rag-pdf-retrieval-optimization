@@ -213,3 +213,21 @@ Every setup tried, scored on the tune half, with the decision. The final setup i
 Times are the median per search after the question has been embedded, plus reranking where there is one. On the held-out half the final setup scores a little below tune (nDCG@5 0.880 vs 0.912), the usual cost of having made every choice on tune. No staff chunk reached the public role.
 
 The final configuration is in [`config/final.yaml`](config/final.yaml): chunking, embedding model, search, reranker, access filter, answer model and grounded prompt.
+
+## Step 12: diagnosis by question type
+
+```bash
+uv run rag-diagnose      # writes results/diagnosis.md and results/diagnosis.json
+```
+
+The final setup on all 49 questions (tune and held-out), read from the saved runs, which keep the top 20 per question:
+
+| Type | Questions | Recall@5 | MRR | Every need group in top 5 | Every listed row in top 5 |
+|---|---:|---:|---:|---:|---:|
+| one passage | 31 | 1.000 | 0.952 | 31/31 | 29/31 |
+| two passages | 8 | 0.938 | 0.938 | 7/8 | 5/8 |
+| staff only | 4 | 1.000 | 0.675 | 4/4 | 4/4 |
+| not found | 6 | n/a | n/a | n/a | n/a |
+| **All** | 49 | 0.988 | 0.923 | 42/43 | 38/43 |
+
+Six gold passages miss the top 5, in five questions. Only q16 loses a fact: "SSO is available on the Team plan" sits at rank 7 (lost at ranking) and its alternative in plans-and-pricing is not in the top 20 (lost at search). The other four are alternatives whose need group is already covered (q08, q15, q17, q18). Staff-only questions find every passage but rank them lower (q46 at rank 5, q48 at rank 2).
