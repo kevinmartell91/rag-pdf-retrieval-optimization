@@ -1,0 +1,345 @@
+{
+ "types": [
+  {
+   "type": "one passage",
+   "questions": 31,
+   "with_gold": 31,
+   "halves": {
+    "tune": 15,
+    "held-out": 16
+   },
+   "recall": 1.0,
+   "mrr": 0.9516129032258065,
+   "all_in_top5": 31,
+   "every_row_in_top5": 29
+  },
+  {
+   "type": "two passages",
+   "questions": 8,
+   "with_gold": 8,
+   "halves": {
+    "tune": 5,
+    "held-out": 3
+   },
+   "recall": 0.9375,
+   "mrr": 0.9375,
+   "all_in_top5": 7,
+   "every_row_in_top5": 5
+  },
+  {
+   "type": "staff only",
+   "questions": 4,
+   "with_gold": 4,
+   "halves": {
+    "tune": 2,
+    "held-out": 2
+   },
+   "recall": 1.0,
+   "mrr": 0.675,
+   "all_in_top5": 4,
+   "every_row_in_top5": 4
+  },
+  {
+   "type": "not found",
+   "questions": 6,
+   "with_gold": 0,
+   "halves": {
+    "tune": 3,
+    "held-out": 3
+   }
+  }
+ ],
+ "total": {
+  "type": "all",
+  "questions": 49,
+  "with_gold": 43,
+  "recall": 0.9883720930232558,
+  "mrr": 0.9232558139534884,
+  "all_in_top5": 42,
+  "every_row_in_top5": 38
+ },
+ "misses": [
+  {
+   "qid": "q08",
+   "half": "held-out",
+   "type": "one passage",
+   "question": "Can a client of ours look at our project notes without being able to change them?",
+   "need": 1,
+   "doc": "guests",
+   "passage": "Open the note or folder, choose Share, and enter the person's email address. Choose Can edit, Can comment or Can view.",
+   "rank": null,
+   "in_top20": false,
+   "stage": "search",
+   "need_covered": true,
+   "alternatives": [
+    {
+     "doc": "sharing-and-permissions",
+     "passage": "People with Can view can read and copy the text but cannot change it or leave comments.",
+     "rank": 2
+    }
+   ],
+   "top5": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/data-privacy::4",
+     "score": 0.57
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/sharing-and-permissions::2",
+     "score": 0.5211
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/sharing-and-permissions::3",
+     "score": 0.5137
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/export-your-data::0",
+     "score": 0.4917
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/release-notes-2026-11::0",
+     "score": 0.4832
+    }
+   ]
+  },
+  {
+   "qid": "q15",
+   "half": "tune",
+   "type": "two passages",
+   "question": "We're downgrading from Team to Plus. Can we still restore a version of a note from six months ago?",
+   "need": 2,
+   "doc": "plans-and-pricing",
+   "passage": "100 GB of storage, files up to 250 MB, 90 days of version history, up to 5 guests, and access to the API.",
+   "rank": null,
+   "in_top20": false,
+   "stage": "search",
+   "need_covered": true,
+   "alternatives": [
+    {
+     "doc": "version-history",
+     "passage": "The Plus plan keeps 90 days.",
+     "rank": 1
+    }
+   ],
+   "top5": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/version-history::2",
+     "score": 0.6132
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/version-history::3",
+     "score": 0.606
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/release-notes-2026-09::2",
+     "score": 0.5699
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/trash-and-restore::4",
+     "score": 0.5352
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/change-plan::3",
+     "score": 0.5059
+    }
+   ]
+  },
+  {
+   "qid": "q16",
+   "half": "held-out",
+   "type": "two passages",
+   "question": "Our Okta admin removed someone. How soon do they lose access to Pennant, and which plan do we need for that?",
+   "need": 2,
+   "doc": "single-sign-on",
+   "passage": "SSO is available on the Team plan.",
+   "rank": 7,
+   "in_top20": true,
+   "stage": "ranking",
+   "need_covered": false,
+   "alternatives": [
+    {
+     "doc": "plans-and-pricing",
+     "passage": "up to 50 guests, single sign-on (SSO), password-protected public links",
+     "rank": null
+    }
+   ],
+   "top5": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/single-sign-on::4",
+     "score": 0.5664
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/security-overview::3",
+     "score": 0.5305
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/delete-account::0",
+     "score": 0.4927
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/single-sign-on::2",
+     "score": 0.4905
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::3",
+     "score": 0.4827
+    }
+   ]
+  },
+  {
+   "qid": "q16",
+   "half": "held-out",
+   "type": "two passages",
+   "question": "Our Okta admin removed someone. How soon do they lose access to Pennant, and which plan do we need for that?",
+   "need": 2,
+   "doc": "plans-and-pricing",
+   "passage": "up to 50 guests, single sign-on (SSO), password-protected public links",
+   "rank": null,
+   "in_top20": false,
+   "stage": "search",
+   "need_covered": false,
+   "alternatives": [
+    {
+     "doc": "single-sign-on",
+     "passage": "SSO is available on the Team plan.",
+     "rank": 7
+    }
+   ],
+   "top5": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/single-sign-on::4",
+     "score": 0.5664
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/security-overview::3",
+     "score": 0.5305
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/delete-account::0",
+     "score": 0.4927
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/single-sign-on::2",
+     "score": 0.4905
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/sign-in-and-passwords::3",
+     "score": 0.4827
+    }
+   ]
+  },
+  {
+   "qid": "q17",
+   "half": "tune",
+   "type": "two passages",
+   "question": "What happens to our workspace if we move to the Free plan?",
+   "need": 2,
+   "doc": "guests",
+   "passage": "The Free plan does not include guests.",
+   "rank": 10,
+   "in_top20": true,
+   "stage": "ranking",
+   "need_covered": true,
+   "alternatives": [
+    {
+     "doc": "change-plan",
+     "passage": "Guests lose access when the workspace moves to the Free plan",
+     "rank": 3
+    }
+   ],
+   "top5": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/change-plan::2",
+     "score": 0.6148
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/plans-and-pricing::4",
+     "score": 0.6136
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/change-plan::3",
+     "score": 0.6125
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/plans-and-pricing::1",
+     "score": 0.5994
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/data-privacy::1",
+     "score": 0.5638
+    }
+   ]
+  },
+  {
+   "qid": "q18",
+   "half": "held-out",
+   "type": "one passage",
+   "question": "What does Cmd+Shift+H do?",
+   "need": 1,
+   "doc": "version-history",
+   "passage": "Open the note, choose ••• → Version history (or press Cmd+Shift+H)",
+   "rank": 11,
+   "in_top20": true,
+   "stage": "ranking",
+   "need_covered": true,
+   "alternatives": [
+    {
+     "doc": "keyboard-shortcuts",
+     "passage": "Cmd+Shift+H opens the version history of the current note.",
+     "rank": 1
+    }
+   ],
+   "top5": [
+    {
+     "rank": 1,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::2",
+     "score": 0.5173
+    },
+    {
+     "rank": 2,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::0",
+     "score": 0.4846
+    },
+    {
+     "rank": 3,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::1",
+     "score": 0.4698
+    },
+    {
+     "rank": 4,
+     "chunk_id": "pennant-help-center/search-in-pennant::0",
+     "score": 0.4031
+    },
+    {
+     "rank": 5,
+     "chunk_id": "pennant-help-center/keyboard-shortcuts::3",
+     "score": 0.3977
+    }
+   ]
+  }
+ ]
+}
